@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { MAIN_SITE_URL } from "@/lib/constants";
+
+const socials = [
+  { label: "Instagram", href: "https://instagram.com/anugraha" },
+  { label: "Vsco",      href: "https://vsco.co/anugraha"       },
+];
+
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative z-10 border-t border-white/[0.06] mt-32">
+      <div className="container-pad py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <div className="flex items-baseline gap-0">
+            <span className="font-display font-bold text-xs tracking-[0.18em] uppercase text-foreground/50">
+              ANUGRAHA
+            </span>
+            <span className="font-mono text-xs text-accent/50">.ART</span>
+          </div>
+          <p className="text-[10px] font-mono text-muted mt-1">
+            © {year} · Philadelphia, PA · All rights reserved
+          </p>
+        </div>
+
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Footer links">
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-mono text-muted hover:text-accent transition-colors duration-200"
+            >
+              {s.label} ↗
+            </a>
+          ))}
+          <span className="text-white/[0.06] hidden sm:inline">|</span>
+          <a
+            href={MAIN_SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] font-mono text-muted hover:text-accent transition-colors duration-200"
+          >
+            Engineering →
+          </a>
+          <Link
+            href="/contact"
+            className="text-[11px] font-mono text-muted hover:text-accent transition-colors duration-200"
+          >
+            Contact
+          </Link>
+        </nav>
+      </div>
+    </footer>
+  );
+}
+
