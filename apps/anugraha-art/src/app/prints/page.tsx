@@ -19,12 +19,11 @@ export default function PrintsPage() {
 
         <FadeInItem>
           <h1
-            className="font-display font-black leading-[0.88] tracking-tight text-foreground"
-            style={{ fontSize: "clamp(4rem, 12vw, 10rem)" }}
+            className="font-display font-black tracking-tight text-foreground leading-[0.92]"
+            style={{ fontSize: "clamp(2.5rem, 8.5vw, 8.5rem)" }}
           >
-            Coming
-            <br />
-            <span className="text-accent/85">Soon.</span>
+            <span className="block">Coming</span>
+            <span className="block text-accent/85">Soon.</span>
           </h1>
         </FadeInItem>
 

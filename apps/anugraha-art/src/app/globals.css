@@ -138,6 +138,43 @@ h1, h2, h3, h4 {
   animation-delay: 2s;
 }
 
+/* ─── Hero "STORIES" shimmer text ───────────────────────────────────────────── */
+@keyframes text-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    rgba(255, 255, 255, 0.95) 35%,
+    var(--accent) 55%,
+    rgba(255, 255, 255, 0.9) 80%,
+    var(--accent) 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 6s linear infinite;
+}
+
+/* ─── Marquee ────────────────────────────────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-inner {
+  animation: marquee 28s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.marquee-inner:hover { animation-play-state: paused; }
+
+/* ─── Drag cursor ────────────────────────────────────────────────────────────── */
+.cursor-grab  { cursor: grab; }
+.cursor-grab:active { cursor: grabbing; }
+
 /* ─── Image loading shimmer ─────────────────────────────────────────────────── */
 @keyframes shimmer {
   0%   { background-position: -400px 0; }

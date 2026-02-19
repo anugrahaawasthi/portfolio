@@ -8,12 +8,11 @@ export default function NotFound() {
         404
       </span>
       <h1
-        className="font-display font-black leading-[0.88] tracking-tight"
-        style={{ fontSize: "clamp(4rem, 12vw, 10rem)" }}
+        className="font-display font-black tracking-tight leading-[0.92]"
+        style={{ fontSize: "clamp(2.5rem, 8.5vw, 8rem)" }}
       >
-        Frame
-        <br />
-        <span className="text-accent/80">not found</span>
+        <span className="block">Frame</span>
+        <span className="block text-accent/80">not found</span>
       </h1>
 
       <div className="mt-10 w-8 h-px bg-accent/15 mb-6" />

@@ -45,12 +45,11 @@ export default function AboutPage() {
         </FadeIn>
         <FadeIn delay={0.12} distance={28}>
           <h1
-            className="font-display font-black leading-[0.88] tracking-tight"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 8rem)" }}
+            className="font-display font-black tracking-tight leading-[0.92]"
+            style={{ fontSize: "clamp(2.2rem, 7vw, 6.5rem)" }}
           >
-            The
-            <br />
-            <span className="text-accent/85">Photographer</span>
+            <span className="block">The</span>
+            <span className="block text-accent/85">Photographer</span>
           </h1>
         </FadeIn>
       </section>
