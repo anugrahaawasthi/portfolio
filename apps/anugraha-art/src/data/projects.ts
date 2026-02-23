@@ -6,8 +6,11 @@
 //   2. Tag one image "cover" and fill in Context fields (title, year, location, etc.)
 //   3. Run `npm run sync`
 //
+// About page portrait:
+//   Upload one image to "Portfolio/_about/" — it is exported as `aboutPhoto`.
+//
 // Context fields reference (set via Cloudinary dashboard → Edit → Context):
-//   Cover image : title | year | location | description | gear | tags (pipe-separated) | featured (true/false) | caption
+//   Cover image : title | year | location | description | gear | tags (pipe-separated) | featured (true/false) | hero (true/false) | caption
 //   All images  : caption
 
 import type { Tag } from "./tags";
@@ -35,19 +38,29 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    "slug": "Philly",
-    "title": "Philly",
-    "tags": [],
-    "description": "",
+    "slug": "Philly Skyline 2025",
+    "title": "Skyline",
+    "year": "2025",
+    "tags": [
+      "Night",
+      "Street"
+    ],
+    "description": "Taken from Spring Garden St. by the Art Museum.",
+    "gear": "Sony α6400 · Sigma 16mm f/1.4",
     "coverImage": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
     "images": [
       {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
-        "caption": "Skyline"
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820638/DSC02355_wvpxiv.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820637/DSC02372_dp1cxc.jpg"
       }
     ],
-    "featured": false,
-    "hero": false
+    "featured": true,
+    "hero": true
   }
 ] as Project[];
 

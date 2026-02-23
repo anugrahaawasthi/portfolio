@@ -104,8 +104,21 @@ async function getAllResources(folderPath: string): Promise<CloudinaryResource[]
   return all;
 }
 
+/** "night-city" or "Night City 2025" → "night-city-2025" (URL-safe) */
+function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** "night-city" or "night city" → "Night City" */
 function folderNameToTitle(name: string): string {
-  return name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return name
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
@@ -147,7 +160,7 @@ async function sync() {
       .sort((a, b) => a.public_id.localeCompare(b.public_id));
 
     const photo: PhotoProject = {
-      slug:        folder.name,
+      slug:        slugify(folder.name),
       title:       ctx.title       ?? folderNameToTitle(folder.name),
       ...(ctx.location ? { location: ctx.location } : {}),
       ...(ctx.year     ? { year:     ctx.year }     : {}),

@@ -127,9 +127,21 @@ async function getAllResources(folderPath: string): Promise<CloudinaryResource[]
   return all;
 }
 
-/** Turn a folder name like "night-city" into "Night City" */
+/** "night-city" or "Night City 2025" → "night-city-2025" (URL-safe) */
+function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** "night-city" or "night city" → "Night City" */
 function folderNameToTitle(name: string): string {
-  return name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return name
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
@@ -178,7 +190,7 @@ async function sync() {
 
     // Build the project object from Cloudinary context metadata
     const project: Project = {
-      slug:        folder.name,
+      slug:        slugify(folder.name),
       title:       ctx.title       ?? folderNameToTitle(folder.name),
       ...(ctx.year     ? { year:     ctx.year }     : {}),
       ...(ctx.location ? { location: ctx.location } : {}),
