@@ -5,8 +5,8 @@
 export interface PhotoProject {
   slug: string;
   title: string;
-  location: string;
-  year: string;
+  location?: string;
+  year?: string;
   description: string;
   coverImage: string;
   images: string[];

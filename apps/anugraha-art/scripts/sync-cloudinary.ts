@@ -90,8 +90,8 @@ interface ProjectImage {
 interface Project {
   slug:        string;
   title:       string;
-  year:        string;
-  location:    string;
+  year?:       string;
+  location?:   string;
   tags:        string[];
   description: string;
   gear?:       string;
@@ -180,8 +180,8 @@ async function sync() {
     const project: Project = {
       slug:        folder.name,
       title:       ctx.title       ?? folderNameToTitle(folder.name),
-      year:        ctx.year        ?? String(new Date().getFullYear()),
-      location:    ctx.location    ?? "Philadelphia, PA",
+      ...(ctx.year     ? { year:     ctx.year }     : {}),
+      ...(ctx.location ? { location: ctx.location } : {}),
       tags:        ctx.tags        ? ctx.tags.split("|").map((t) => t.trim()) : [],
       description: ctx.description ?? "",
       ...(ctx.gear ? { gear: ctx.gear } : {}),
@@ -266,8 +266,8 @@ export interface ProjectImage {
 export interface Project {
   slug: string;
   title: string;
-  year: string;
-  location: string;
+  year?: string;
+  location?: string;
   tags: Tag[];
   description: string;
   gear?: string;

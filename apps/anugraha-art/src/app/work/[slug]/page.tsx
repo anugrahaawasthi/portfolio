@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.title} — ${project.year}`,
+    title: project.year ? `${project.title} — ${project.year}` : project.title,
     description: project.description,
   };
 }
@@ -55,9 +55,18 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {/* Image grid */}
       <section className="container-pad pb-16">
-        <FadeIn distance={14} delay={0.1}>
-          <ImageGrid images={project.images} showHero />
-        </FadeIn>
+        {project.images.length > 0 ? (
+          <FadeIn distance={14} delay={0.1}>
+            <ImageGrid images={project.images} showHero />
+          </FadeIn>
+        ) : (
+          <FadeIn>
+            <div className="py-20 text-center border border-white/[0.05] rounded-sm">
+              <p className="text-[10px] font-mono text-accent/40 tracking-[0.45em] uppercase mb-3">No images yet</p>
+              <p className="text-sm font-mono text-muted/50">Upload photos to this series in Cloudinary and run <span className="text-accent/60">npm run sync</span>.</p>
+            </div>
+          </FadeIn>
+        )}
       </section>
 
       {/* Description + metadata */}
@@ -66,9 +75,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           <FadeIn distance={18} delay={0.05}>
             <aside className="space-y-6">
               {[
-                { label: "Year",    value: project.year },
-                { label: "Location", value: project.location },
-                ...(project.gear ? [{ label: "Gear", value: project.gear }] : []),
+                ...(project.year     ? [{ label: "Year",     value: project.year }]     : []),
+                ...(project.location ? [{ label: "Location", value: project.location }] : []),
+                ...(project.gear     ? [{ label: "Gear",     value: project.gear }]     : []),
                 { label: "Series",  value: `${project.images.length} frames` },
               ].map((row) => (
                 <div key={row.label}>
@@ -99,7 +108,11 @@ export default async function ProjectDetailPage({ params }: Props) {
           <FadeIn distance={18} delay={0.15}>
             <div>
               <p className="text-[9px] font-mono text-muted/55 tracking-[0.45em] uppercase mb-5">Story</p>
-              <p className="text-base text-foreground/70 leading-relaxed">{project.description}</p>
+              {project.description ? (
+                <p className="text-base text-foreground/70 leading-relaxed">{project.description}</p>
+              ) : (
+                <p className="text-sm font-mono text-muted/35 italic">No description yet.</p>
+              )}
             </div>
           </FadeIn>
         </div>
@@ -131,7 +144,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                         <p className="font-display font-bold text-foreground/80 group-hover:text-accent transition-colors duration-200">
                           {prev.title}
                         </p>
-                        <p className="text-[10px] font-mono text-muted/45 mt-0.5">{prev.location}</p>
+                        {prev.location && <p className="text-[10px] font-mono text-muted/45 mt-0.5">{prev.location}</p>}
                       </div>
                     </div>
                   </Link>
@@ -156,7 +169,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                         <p className="font-display font-bold text-foreground/80 group-hover:text-accent transition-colors duration-200 text-right">
                           {next.title}
                         </p>
-                        <p className="text-[10px] font-mono text-muted/45 mt-0.5 text-right">{next.location}</p>
+                        {next.location && <p className="text-[10px] font-mono text-muted/45 mt-0.5 text-right">{next.location}</p>}
                       </div>
                     </div>
                   </Link>

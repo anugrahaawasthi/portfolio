@@ -75,36 +75,49 @@ export default function WorkPage() {
 
       {/* Grid */}
       <section className="container-pad pb-28">
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14"
-        >
-          {filtered.map((project, i) => (
-            <motion.div
-              key={project.slug}
-              layout
-              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, delay: (i % 3) * 0.07, ease: ease.smooth }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {filtered.length === 0 && (
+        {projects.length === 0 ? (
           <FadeIn>
-            <div className="py-24 text-center">
-              <p className="text-sm font-mono text-muted">No projects match that filter.</p>
-              <button
-                onClick={() => setActiveTags([])}
-                className="mt-4 text-xs font-mono text-accent hover:text-accent/70 transition-colors duration-200"
-              >
-                Clear filters →
-              </button>
+            <div className="py-32 text-center border border-white/[0.05] rounded-sm">
+              <p className="text-[10px] font-mono text-accent/40 tracking-[0.45em] uppercase mb-3">No work yet</p>
+              <p className="text-sm font-mono text-muted/50 max-w-xs mx-auto leading-relaxed">
+                Upload photos to Cloudinary and run <span className="text-accent/60">npm run sync</span> to populate this page.
+              </p>
             </div>
           </FadeIn>
+        ) : (
+          <>
+            <motion.div
+              layout
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14"
+            >
+              {filtered.map((project, i) => (
+                <motion.div
+                  key={project.slug}
+                  layout
+                  initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, delay: (i % 3) * 0.07, ease: ease.smooth }}
+                >
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {filtered.length === 0 && (
+              <FadeIn>
+                <div className="py-24 text-center">
+                  <p className="text-sm font-mono text-muted/60">No series match that filter.</p>
+                  <button
+                    onClick={() => setActiveTags([])}
+                    className="mt-4 text-xs font-mono text-accent hover:text-accent/70 transition-colors duration-200"
+                  >
+                    Clear filters →
+                  </button>
+                </div>
+              </FadeIn>
+            )}
+          </>
         )}
       </section>
     </>

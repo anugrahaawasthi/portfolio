@@ -87,20 +87,24 @@ export function ProjectCard({
 
           {/* Caption hover reveal */}
           <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-350 ease-out">
-            <p className="text-[9px] font-mono text-accent/80 tracking-[0.45em] uppercase mb-1.5">
-              {project.tags[0]}
-            </p>
+            {project.tags[0] && (
+              <p className="text-[9px] font-mono text-accent/80 tracking-[0.45em] uppercase mb-1.5">
+                {project.tags[0]}
+              </p>
+            )}
             <p className="text-white font-display font-bold text-lg leading-tight">
               {project.title}
             </p>
           </div>
 
           {/* Year badge */}
-          <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
-            <span className="text-[9px] font-mono text-white/50 bg-black/45 px-2 py-0.5 backdrop-blur-sm">
-              {project.year}
-            </span>
-          </div>
+          {project.year && (
+            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
+              <span className="text-[9px] font-mono text-white/50 bg-black/45 px-2 py-0.5 backdrop-blur-sm">
+                {project.year}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* ── Metadata below ── */}
@@ -114,7 +118,7 @@ export function ProjectCard({
             >
               {project.title}
             </h3>
-            <p className="text-[11px] font-mono text-muted mt-0.5">{project.location}</p>
+            {project.location && <p className="text-[11px] font-mono text-muted mt-0.5">{project.location}</p>}
           </div>
           <div className="flex flex-wrap gap-1 justify-end shrink-0 pt-0.5">
             {project.tags.slice(0, 2).map((tag) => (

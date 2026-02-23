@@ -62,12 +62,12 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ delay: 0.35, duration: 0.55, ease: ease.smooth }}
         >
-          <span>{project.location}</span>
-          <span className="text-white/[0.1]">·</span>
-          <span>{project.year}</span>
+          {project.location && <span>{project.location}</span>}
+          {project.location && project.year && <span className="text-white/[0.1]">·</span>}
+          {project.year && <span>{project.year}</span>}
           {project.gear && (
             <>
-              <span className="text-white/[0.1]">·</span>
+              {(project.location || project.year) && <span className="text-white/[0.1]">·</span>}
               <span className="text-muted/60">{project.gear}</span>
             </>
           )}

@@ -21,22 +21,22 @@ export interface ProjectImage {
 export interface Project {
   slug: string;
   title: string;
-  year: string;
-  location: string;
+  year?: string;
+  location?: string;
   tags: Tag[];
   description: string;
   gear?: string;
   coverImage: string;
   images: ProjectImage[];
   featured: boolean;
+  /** When true, this series' cover is used as the landing page hero background. */
+  hero: boolean;
 }
 
 export const projects: Project[] = [
   {
     "slug": "Philly",
     "title": "Philly",
-    "year": "2026",
-    "location": "Philadelphia, PA",
     "tags": [],
     "description": "",
     "coverImage": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
@@ -46,6 +46,10 @@ export const projects: Project[] = [
         "caption": "Skyline"
       }
     ],
-    "featured": false
+    "featured": false,
+    "hero": false
   }
 ] as Project[];
+
+/** Portrait used on the About page. Upload one image to Portfolio/_about/ in Cloudinary. */
+export const aboutPhoto: string | null = null;

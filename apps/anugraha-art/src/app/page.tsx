@@ -130,7 +130,7 @@ function GridCell({
           viewport={{ once: true }}
           transition={{ delay: delay + 0.85, duration: 0.5 }}
         >
-          {large && (
+          {large && project.tags[0] && (
             <p className="text-[9px] font-mono text-accent/70 tracking-[0.45em] uppercase mb-1.5">
               {project.tags[0]}
             </p>
@@ -138,7 +138,7 @@ function GridCell({
           <h3 className={cn("font-display font-bold text-white leading-tight", large ? "text-2xl" : "text-lg")}>
             {project.title}
           </h3>
-          <p className="text-[10px] font-mono text-white/40 mt-0.5">{project.location}</p>
+          {project.location && <p className="text-[10px] font-mono text-white/40 mt-0.5">{project.location}</p>}
         </motion.div>
 
         {/* Edge glow on hover */}
@@ -169,7 +169,9 @@ function ReelCard({ project }: { project: Project }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
       <div className="absolute inset-0 border border-accent/0 group-hover:border-accent/20 transition-colors duration-400" />
       <div className="absolute bottom-4 left-4 pr-4">
-        <p className="text-[8px] font-mono text-accent/65 tracking-[0.4em] uppercase mb-1">{project.tags[0]}</p>
+        {project.tags[0] && (
+          <p className="text-[8px] font-mono text-accent/65 tracking-[0.4em] uppercase mb-1">{project.tags[0]}</p>
+        )}
         <p className="font-display font-bold text-white text-base leading-tight">{project.title}</p>
       </div>
     </Link>
@@ -366,22 +368,24 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════ MARQUEE TICKER ═════════════ */}
-      <div className="border-y border-white/[0.05] py-3.5 overflow-hidden">
-        <div className="marquee-inner">
-          {[...featured, ...featured, ...featured, ...featured].map((p, i) => (
-            <Link
-              key={i}
-              href={`/work/${p.slug}`}
-              className="inline-flex items-center gap-4 px-6 group shrink-0"
-            >
-              <span className="text-[9px] font-mono text-muted/35 tracking-[0.35em] uppercase whitespace-nowrap group-hover:text-accent/60 transition-colors duration-200">
-                {p.title}
-              </span>
-              <span className="text-accent/15 group-hover:text-accent/35 transition-colors duration-200 text-xs">·</span>
-            </Link>
-          ))}
+      {featured.length > 0 && (
+        <div className="border-y border-white/[0.05] py-3.5 overflow-hidden">
+          <div className="marquee-inner">
+            {[...featured, ...featured, ...featured, ...featured].map((p, i) => (
+              <Link
+                key={i}
+                href={`/work/${p.slug}`}
+                className="inline-flex items-center gap-4 px-6 group shrink-0"
+              >
+                <span className="text-[9px] font-mono text-muted/35 tracking-[0.35em] uppercase whitespace-nowrap group-hover:text-accent/60 transition-colors duration-200">
+                  {p.title}
+                </span>
+                <span className="text-accent/15 group-hover:text-accent/35 transition-colors duration-200 text-xs">·</span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ════════════════════════════════════ SELECTED WORK ═════════════════ */}
       <section className="container-pad py-28">
@@ -407,38 +411,51 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* ── Desktop editorial grid (3D-tilting cells) ── */}
-        <div className="hidden md:flex md:flex-col gap-3">
-          {/* Row 1 */}
-          <div className="grid grid-cols-3 gap-3">
-            <GridCell project={featured[0]} colSpan="col-span-2" height="h-[420px]" delay={0}    large />
-            <GridCell project={featured[1]} colSpan="col-span-1" height="h-[420px]" delay={0.14} />
-          </div>
-          {/* Row 2 */}
-          <div className="grid grid-cols-3 gap-3">
-            <GridCell project={featured[2]} colSpan="col-span-1" height="h-[420px]" delay={0}    />
-            <GridCell project={featured[3]} colSpan="col-span-2" height="h-[420px]" delay={0.14} large />
-          </div>
-          {/* Row 3 */}
-          <div className="grid grid-cols-3 gap-3">
-            {featured.slice(4, 7).map((p, i) => (
-              <GridCell key={p.slug} project={p} colSpan="col-span-1" height="h-[260px]" delay={i * 0.1} />
-            ))}
-          </div>
-        </div>
+        {featured.length === 0 ? (
+          <FadeIn>
+            <div className="py-24 text-center border border-white/[0.05] rounded-sm">
+              <p className="text-[10px] font-mono text-accent/40 tracking-[0.45em] uppercase mb-3">No work yet</p>
+              <p className="text-sm font-mono text-muted/50 max-w-xs mx-auto leading-relaxed">
+                Upload photos to Cloudinary, mark them <span className="text-accent/60">featured&nbsp;=&nbsp;true</span>, then run&nbsp;<span className="text-accent/60">npm&nbsp;run&nbsp;sync</span>.
+              </p>
+            </div>
+          </FadeIn>
+        ) : (
+          <>
+            {/* ── Desktop editorial grid (3D-tilting cells) ── */}
+            <div className="hidden md:flex md:flex-col gap-3">
+              {/* Row 1 */}
+              <div className="grid grid-cols-3 gap-3">
+                <GridCell project={featured[0]} colSpan="col-span-2" height="h-[420px]" delay={0}    large />
+                <GridCell project={featured[1]} colSpan="col-span-1" height="h-[420px]" delay={0.14} />
+              </div>
+              {/* Row 2 */}
+              <div className="grid grid-cols-3 gap-3">
+                <GridCell project={featured[2]} colSpan="col-span-1" height="h-[420px]" delay={0}    />
+                <GridCell project={featured[3]} colSpan="col-span-2" height="h-[420px]" delay={0.14} large />
+              </div>
+              {/* Row 3 */}
+              <div className="grid grid-cols-3 gap-3">
+                {featured.slice(4, 7).map((p, i) => (
+                  <GridCell key={p.slug} project={p} colSpan="col-span-1" height="h-[260px]" delay={i * 0.1} />
+                ))}
+              </div>
+            </div>
 
-        {/* ── Mobile 2-col stagger ── */}
-        <FadeInStagger className="md:hidden grid grid-cols-2 gap-3">
-          {featured.slice(0, 6).map((p) => (
-            <FadeInItem key={p.slug}>
-              <ProjectCard project={p} aspect="aspect-square" />
-            </FadeInItem>
-          ))}
-        </FadeInStagger>
+            {/* ── Mobile 2-col stagger ── */}
+            <FadeInStagger className="md:hidden grid grid-cols-2 gap-3">
+              {featured.slice(0, 6).map((p) => (
+                <FadeInItem key={p.slug}>
+                  <ProjectCard project={p} aspect="aspect-square" />
+                </FadeInItem>
+              ))}
+            </FadeInStagger>
+          </>
+        )}
       </section>
 
       {/* ═══════════════════════════════════ DRAG REEL ══════════════════════ */}
-      <section className="py-16">
+      {projects.length > 0 && <section className="py-16">
         <div className="container-pad mb-5 flex items-center justify-between">
           <FadeIn from="none">
             <span className="text-[9px] font-mono text-muted/45 tracking-[0.5em] uppercase">
@@ -472,7 +489,7 @@ export default function HomePage() {
         {/* Faded edges to hint at scrollable content */}
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent" />
-      </section>
+      </section>}
 
       {/* ═══════════════════════════════════════════════ DIVIDER ════════════ */}
       <div className="container-pad">

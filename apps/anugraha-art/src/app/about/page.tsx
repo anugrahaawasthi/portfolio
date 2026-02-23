@@ -54,7 +54,12 @@ export default function AboutPage() {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-white/[0.03]" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border border-dashed border-white/[0.08]">
+                    <p className="text-[9px] font-mono text-muted/30 tracking-[0.4em] uppercase">No portrait yet</p>
+                    <p className="text-[9px] font-mono text-muted/20 text-center px-4 leading-relaxed">
+                      Upload to <span className="text-accent/30">Portfolio/_about/</span>
+                    </p>
+                  </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-5">

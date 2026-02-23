@@ -75,8 +75,8 @@ interface CloudinaryResource {
 interface PhotoProject {
   slug:        string;
   title:       string;
-  location:    string;
-  year:        string;
+  location?:   string;
+  year?:       string;
   description: string;
   coverImage:  string;
   images:      string[];
@@ -149,8 +149,8 @@ async function sync() {
     const photo: PhotoProject = {
       slug:        folder.name,
       title:       ctx.title       ?? folderNameToTitle(folder.name),
-      location:    ctx.location    ?? "Philadelphia, PA",
-      year:        ctx.year        ?? String(new Date().getFullYear()),
+      ...(ctx.location ? { location: ctx.location } : {}),
+      ...(ctx.year     ? { year:     ctx.year }     : {}),
       description: ctx.description ?? "",
       coverImage:  cover.secure_url,
       images:      [cover.secure_url, ...others.map((r) => r.secure_url)],
@@ -214,8 +214,8 @@ function generateTypeScript(photos: PhotoProject[], aboutPhoto: string | null): 
 export interface PhotoProject {
   slug: string;
   title: string;
-  location: string;
-  year: string;
+  location?: string;
+  year?: string;
   description: string;
   coverImage: string;
   images: string[];

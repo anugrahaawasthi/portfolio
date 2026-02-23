@@ -66,8 +66,8 @@ Set these via **Cloudinary dashboard → select image → Edit → Context (Cust
 | Key | Example value | Effect |
 |---|---|---|
 | `title` | `Philly Nights` | Series title shown everywhere. Defaults to folder name if omitted. |
-| `year` | `2025` | Displayed in project metadata. Defaults to current year. |
-| `location` | `Philadelphia, PA` | Displayed in project metadata. Defaults to `Philadelphia, PA`. |
+| `year` | `2025` | Displayed in project metadata. Omitted if not set. |
+| `location` | `Philadelphia, PA` | Displayed in project metadata. Omitted if not set. |
 | `description` | `A night walk through Center City.` | Story paragraph on the project detail page. |
 | `gear` | `Sony α7CR · 35mm f/1.8` | Shown in the gear/metadata sidebar. Omit to hide. |
 | `tags` | `Night\|Street` | Pipe-separated. Must match values in `src/data/tags.ts`. Used for filtering on `/work`. |
