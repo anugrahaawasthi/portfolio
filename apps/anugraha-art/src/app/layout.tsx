@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { SITE, PERSON } from "@/config/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -21,17 +22,15 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Anugraha Awasthi — Photography",
-    template: "%s — Anugraha.art",
+    default: `${PERSON.name} — Photography`,
+    template: `%s — ${SITE.name}`,
   },
-  description:
-    "Visual stories from Philadelphia and beyond. Amateur photographer documenting light, shadow, and the human condition.",
+  description: SITE.description,
   openGraph: {
-    title: "Anugraha Awasthi — Photography",
-    description:
-      "Visual stories from Philadelphia and beyond. Amateur photographer documenting light, shadow, and the human condition.",
+    title: `${PERSON.name} — Photography`,
+    description: SITE.description,
     type: "website",
-    siteName: "Anugraha.art",
+    siteName: SITE.name,
   },
 };
 

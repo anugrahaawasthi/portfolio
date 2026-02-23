@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
+import { PERSON, PRINTS, CONTACT } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Prints",
-  description:
-    "Fine art prints by Anugraha Awasthi — archival-quality, limited editions. Coming soon.",
+  description: `Fine art prints by ${PERSON.name} — archival-quality, limited editions. Coming soon.`,
 };
 
 export default function PrintsPage() {
@@ -30,34 +30,28 @@ export default function PrintsPage() {
         <FadeInItem>
           <div className="mt-10 w-8 h-px bg-accent/20 mb-6" />
           <p className="text-sm text-muted/80 leading-relaxed max-w-sm font-mono">
-            A limited collection of archival-quality fine art prints is in development.
-            Each print will be hand-selected, numbered, and signed.
+            {PRINTS.bodyCopy}
           </p>
         </FadeInItem>
 
         <FadeInItem>
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
             <a
-              href="mailto:hello@anugraha.art?subject=Print%20inquiry"
+              href={CONTACT.printInquiryHref}
               className="group flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] border border-accent/25 hover:border-accent/60 hover:bg-accent/5 px-5 py-2.5 text-accent/70 hover:text-accent transition-all duration-200"
             >
-              Notify me when available
+              {PRINTS.ctaLabel}
               <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
-            <p className="text-[10px] font-mono text-muted/40">
-              Or email hello@anugraha.art
-            </p>
+            <p className="text-[10px] font-mono text-muted/40">{PRINTS.footerNote}</p>
           </div>
         </FadeInItem>
 
-        {/* Decorative grid of blurred placeholder cells */}
+        {/* Decorative shimmer placeholder grid */}
         <FadeInItem>
           <div className="mt-20 grid grid-cols-3 md:grid-cols-6 gap-2 opacity-15">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="aspect-[3/4] bg-surface-2 rounded-sm shimmer"
-              />
+              <div key={i} className="aspect-[3/4] bg-surface-2 rounded-sm shimmer" />
             ))}
           </div>
         </FadeInItem>
@@ -65,4 +59,3 @@ export default function PrintsPage() {
     </section>
   );
 }
-

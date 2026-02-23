@@ -5,15 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { MAIN_SITE_URL } from "@/lib/constants";
+import { SITE, NAV_LINKS, PERSON } from "@/config/site";
 import { ease, dur } from "@/lib/motion";
 
-const navLinks = [
-  { href: "/work",    label: "Work"    },
-  { href: "/prints",  label: "Prints"  },
-  { href: "/about",   label: "About"   },
-  { href: "/contact", label: "Contact" },
-];
+const navLinks = NAV_LINKS;
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -60,10 +55,10 @@ export function SiteHeader() {
           <Link
             href="/"
             className="group flex items-baseline gap-0 select-none"
-            aria-label="Anugraha.art — Home"
+            aria-label={`${SITE.name} — Home`}
           >
             <span className="font-display font-bold text-sm tracking-[0.18em] uppercase text-foreground transition-opacity duration-200 group-hover:opacity-80">
-              ANUGRAHA
+              {PERSON.handle}
             </span>
             <span className="font-mono text-sm tracking-tight text-accent transition-opacity duration-200 group-hover:opacity-80">
               .ART
@@ -98,7 +93,7 @@ export function SiteHeader() {
 
             {/* Engineering link */}
             <a
-              href={MAIN_SITE_URL}
+              href={SITE.mainSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-muted hover:text-accent border border-white/10 hover:border-accent/30 px-3 py-1.5 transition-all duration-200"
@@ -182,7 +177,7 @@ export function SiteHeader() {
                 className="flex items-center gap-6"
               >
                 <a
-                  href={MAIN_SITE_URL}
+                  href={SITE.mainSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-mono text-muted hover:text-accent transition-colors duration-200"

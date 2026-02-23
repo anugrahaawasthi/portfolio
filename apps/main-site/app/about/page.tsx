@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { PageWrapper } from "@/components/PageWrapper";
+import { aboutPhoto } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "About",
@@ -46,13 +47,17 @@ export default function AboutPage() {
           {/* Photo */}
           <div>
             <div className="relative aspect-[3/4] overflow-hidden bg-surface rounded-sm">
-              <Image
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=85&auto=format&fit=crop&crop=face"
-                alt="Anugraha Awasthi"
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
-              />
+              {aboutPhoto ? (
+                <Image
+                  src={aboutPhoto}
+                  alt="Anugraha Awasthi"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 bg-surface" />
+              )}
             </div>
             <p className="text-xs text-muted mt-3 text-center">
               Philadelphia · 2024

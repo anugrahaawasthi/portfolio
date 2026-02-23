@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "description": "Monorepo — main-site (software engineering) + anugraha-art (photography)",
   "scripts": {
-    "dev:main": "npm --prefix apps/main-site run dev -- --port 3001",
-    "dev:art":  "npm --prefix apps/anugraha-art run dev -- --port 3002",
+    "dev:main": "npm --prefix apps/main-site run dev",
+    "dev:art":  "npm --prefix apps/anugraha-art run dev",
     "build:main": "npm --prefix apps/main-site run build",
     "build:art":  "npm --prefix apps/anugraha-art run build",
     "build":      "npm run build:main && npm run build:art"

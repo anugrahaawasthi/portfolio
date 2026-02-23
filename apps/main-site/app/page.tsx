@@ -9,7 +9,7 @@ import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
 
 export default function HomePage() {
   const featured = projects.filter((p) => p.featured);
-  const featuredPhotos = photos.slice(0, 3);
+  const featuredPhotos = photos.filter((p) => p.featured).slice(0, 3);
 
   return (
     <PageWrapper>

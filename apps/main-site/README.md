@@ -1,36 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# anugrahaawasthi.com — Main Site
 
-## Getting Started
+Software engineering portfolio for Anugraha Awasthi. Built with Next.js 16, Tailwind CSS v4, and Framer Motion. Includes a photography teaser section that pulls featured work from Cloudinary.
 
-First, run the development server:
+---
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev       # starts on http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env` and fill in credentials before running the sync command.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cloudinary photo sync
 
-## Learn More
+The photography section (`/photo`) and the homepage teaser are powered by Cloudinary. No hardcoding required — upload photos to Cloudinary, run one command, done.
 
-To learn more about Next.js, take a look at the following resources:
+### Folder structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+Portfolio/                        ← root folder (CLOUDINARY_FOLDER in .env)
+  _about/                         ← reserved: first image here becomes the About page portrait
+    portrait.jpg
+  philly-nights/                  ← one subfolder = one photo series (slug = folder name)
+    cover.jpg                     ← tag this image "cover" in Cloudinary
+    01_market-st.jpg
+    02_schuylkill.jpg
+  another-series/
+    ...
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Folders whose names begin with `_` are reserved and never treated as photo series.
 
-## Deploy on Vercel
+Image order within a series is alphabetical by filename. Prefix files with `01_`, `02_`, etc. to control sequence.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Adding a new series
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a subfolder under `Portfolio/` in Cloudinary.
+2. Upload photos.
+3. Tag one photo **"cover"** (Cloudinary dashboard → select image → Tags).
+4. Fill in context metadata on the cover image (see table below).
+5. Run `npm run sync`.
+
+### Regenerating photo data
+
+```bash
+npm run sync
+```
+
+Rewrites `data/photos.ts`. Commit the result or let the GitHub Action do it automatically.
+
+---
+
+## Cloudinary context fields
+
+Set these via **Cloudinary dashboard → select image → Edit → Context (Custom metadata)**.
+
+### Cover image fields
+
+| Key | Example value | Effect |
+|---|---|---|
+| `title` | `Philly Nights` | Series title. Defaults to folder name if omitted. |
+| `year` | `2025` | Displayed in project metadata. Defaults to current year. |
+| `location` | `Philadelphia, PA` | Displayed in project metadata. |
+| `description` | `A night walk through Center City.` | Shown on the series detail page. |
+| `tags` | `Night\|Street` | Pipe-separated tag list for filtering. |
+| `featured` | `true` | Set to `true` to include in the homepage photography teaser (max 3 shown). |
+| `caption` | `Market St overpass, 1:14 AM` | Caption for the cover image. |
+
+### All other images
+
+| Key | Example value | Effect |
+|---|---|---|
+| `caption` | `Schuylkill River at dusk` | Caption shown in the gallery for that image. |
+
+### About page portrait
+
+Upload one image to `Portfolio/_about/` in Cloudinary. The first image in that folder is exported as `aboutPhoto` and rendered on the About page. No context fields required.
+
+---
+
+## Environment variables
+
+Copy `.env.example` → `.env` and fill in:
+
+| Variable | Where to find it |
+|---|---|
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary → Settings → Account |
+| `CLOUDINARY_API_KEY` | Cloudinary → Settings → API Keys |
+| `CLOUDINARY_API_SECRET` | Cloudinary → Settings → API Keys |
+| `CLOUDINARY_FOLDER` | Root folder name in Cloudinary (default: `Portfolio`) |
+| `NEXT_PUBLIC_ART_SITE_URL` | URL of your photography site (shown in nav/links) |
+
+These credentials are **only used by the sync script** (`npm run sync`), which runs at build time — never in the browser.
+
+---
+
+## GitHub Actions automation
+
+A workflow at `.github/workflows/sync-cloudinary.yml` (in the repo root) automates syncing:
+
+- **Manual trigger:** GitHub → Actions → "Sync Cloudinary Photos" → Run workflow.
+- **Scheduled:** Runs daily at 6 AM UTC.
+
+Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as repository secrets (Settings → Secrets and variables → Actions). The action commits updated data files and triggers a Vercel redeploy automatically.
+
+---
+
+## Editing site content
+
+| What to change | Where |
+|---|---|
+| Name, bio, skills, experience | Edit page components directly in `app/` |
+| Photography series / images | Cloudinary + `npm run sync` |
+| About page portrait | Upload to `Portfolio/_about/` in Cloudinary + `npm run sync` |
+| Photography site URL | `NEXT_PUBLIC_ART_SITE_URL` in `.env` |
+
+---
+
+## Project structure
+
+```
+app/
+  page.tsx              Homepage (hero, featured work, photo teaser)
+  about/page.tsx        Bio, skills, portrait
+  work/[slug]/page.tsx  Project case study
+  photo/page.tsx        Full photo grid
+  photo/[slug]/page.tsx Photo series detail
+  contact/page.tsx      Contact
+components/             Reusable UI components
+data/
+  projects.ts           Software engineering projects (edit manually)
+  photos.ts             ← AUTO-GENERATED by npm run sync
+scripts/
+  sync-cloudinary.ts    Fetches Cloudinary data → writes data/photos.ts
+```
+
+---
+
+## Deployment
+
+Deploy to Vercel. Add all environment variables from `.env.example` to your Vercel project settings. Vercel will redeploy automatically whenever the GitHub Action commits updated data.

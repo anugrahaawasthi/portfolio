@@ -1,31 +1,11 @@
 import type { Metadata } from "next";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
+import { PERSON, CONTACT, CONTACT_CHANNELS } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Anugraha Awasthi — photography inquiries, prints, and commissions.",
+  description: `Get in touch with ${PERSON.name} — photography inquiries, prints, and commissions.`,
 };
-
-const channels = [
-  {
-    label:       "Email",
-    value:       "hello@anugraha.art",
-    href:        "mailto:hello@anugraha.art",
-    description: "Commissions, print inquiries, or just a hello.",
-  },
-  {
-    label:       "Instagram",
-    value:       "@anugraha",
-    href:        "https://instagram.com/anugraha",
-    description: "Latest work and behind-the-scenes.",
-  },
-  {
-    label:       "VSCO",
-    value:       "vsco.co/anugraha",
-    href:        "https://vsco.co/anugraha",
-    description: "Curated photo journal.",
-  },
-];
 
 export default function ContactPage() {
   return (
@@ -60,7 +40,7 @@ export default function ContactPage() {
       {/* Channels */}
       <section className="container-pad py-20">
         <FadeInStagger stagger={0.1} className="space-y-0">
-          {channels.map((c) => (
+          {CONTACT_CHANNELS.map((c) => (
             <FadeInItem key={c.label}>
               <a
                 href={c.href}
@@ -88,10 +68,9 @@ export default function ContactPage() {
           ))}
         </FadeInStagger>
 
-        {/* Mailto CTA */}
         <FadeIn delay={0.4} distance={12} className="mt-16">
           <a
-            href="mailto:hello@anugraha.art"
+            href={CONTACT.emailHref}
             className="group flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] border border-accent/20 hover:border-accent/50 hover:bg-accent/5 px-6 py-3 text-accent/60 hover:text-accent transition-all duration-200 w-fit"
           >
             Open email client
@@ -102,4 +81,3 @@ export default function ContactPage() {
     </>
   );
 }
-

@@ -18,8 +18,10 @@ import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
 import { ProjectCard } from "@/components/ProjectCard";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
+import { HERO, BIO, SITE } from "@/config/site";
 
 const featured = projects.filter((p) => p.featured);
+const heroProject = projects.find((p) => p.hero) ?? featured[0];
 
 // ─── Magnetic button ─────────────────────────────────────────────────────────
 function MagneticLink({
@@ -230,8 +232,8 @@ export default function HomePage() {
 
         {/* Parallax background */}
         <motion.div className="absolute inset-0 z-0" style={{ y: imgY, scale: imgScale }}>
-          {featured[0] && (
-            <Image src={featured[0].coverImage} alt="" fill priority sizes="100vw" className="object-cover" />
+          {heroProject && (
+            <Image src={heroProject.coverImage} alt="" fill priority sizes="100vw" className="object-cover" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/10" />
           <div className="absolute inset-0 bg-background/30" />
@@ -268,8 +270,8 @@ export default function HomePage() {
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ delay: 0.3, duration: 1.0 }}
             className="text-[10px] font-mono text-accent/55 tracking-[0.5em] uppercase"
-            >
-            ANUGRAHA · AWASTHI · PHOTOGRAPHER · PHILADELPHIA
+          >
+            {HERO.eyebrow}
           </motion.p>
 
           {/* Title — per-letter stagger, safe size that never clips */}
@@ -282,10 +284,10 @@ export default function HomePage() {
                 lineHeight: 1,
               }}
             >
-              {/* VISUAL — white, letter-by-letter */}
+              {/* Line 1 — white, letter-by-letter */}
               <div className="overflow-hidden pb-1">
                 <span className="block">
-                  {"VISUAL".split("").map((char, i) => (
+                  {HERO.titleLine1.split("").map((char, i) => (
                     <motion.span
                       key={i}
                       className="inline-block text-foreground"
@@ -299,10 +301,10 @@ export default function HomePage() {
                 </span>
               </div>
 
-              {/* STORIES — animated shimmer gradient, letter-by-letter */}
+              {/* Line 2 — shimmer, letter-by-letter */}
               <div className="overflow-hidden pb-1">
                 <span className="block text-shimmer">
-                  {"STORIES".split("").map((char, i) => (
+                  {HERO.titleLine2.split("").map((char, i) => (
                     <motion.span
                       key={i}
                       className="inline-block"
@@ -332,10 +334,10 @@ export default function HomePage() {
                   transition={{ delay: 1.3, duration: 0.6, ease: ease.out }}
                 />
                 <p className="text-sm text-muted/70 leading-relaxed max-w-xs font-mono">
-                  Amateur photographer.<br />
-                  Documenting Philadelphia and beyond.<br />
-                  Light, shadow, and the spaces between.
-          </p>
+                  {HERO.descriptor.map((line, i) => (
+                    <span key={i}>{line}{i < HERO.descriptor.length - 1 && <br />}</span>
+                  ))}
+                </p>
         </div>
               <MagneticLink
                 href="/work"
@@ -491,9 +493,7 @@ export default function HomePage() {
                 className="mt-5 font-display font-bold leading-snug tracking-tight text-foreground/85"
                 style={{ fontSize: "clamp(1.4rem, 3vw, 2.4rem)" }}
               >
-                &ldquo;I am interested in the interval before the subject settles into performing.
-                The city in the hour before it wakes up.
-                Light that exists for thirty seconds and then is gone.&rdquo;
+                {BIO.statement}
               </blockquote>
             </FadeInItem>
             <FadeInItem>

@@ -1,3 +1,7 @@
+// AUTO-GENERATED — do not edit manually.
+// Run `npm run sync` to regenerate from Cloudinary.
+// See README.md for full instructions.
+
 export interface PhotoProject {
   slug: string;
   title: string;
@@ -7,6 +11,7 @@ export interface PhotoProject {
   coverImage: string;
   images: string[];
   tags: string[];
+  featured: boolean;
 }
 
 export const photos: PhotoProject[] = [
@@ -26,6 +31,7 @@ export const photos: PhotoProject[] = [
       'https://images.unsplash.com/photo-1476820865390-c52aeebb9891?w=1400&q=85',
     ],
     tags: ['Landscape', 'Winter', 'Fog'],
+    featured: true,
   },
   {
     slug: 'portraits-2024',
@@ -42,6 +48,7 @@ export const photos: PhotoProject[] = [
       'https://images.unsplash.com/photo-1554151228-14d9def656e4?w=1400&q=85',
     ],
     tags: ['Portrait', 'Low-key', 'Documentary'],
+    featured: true,
   },
   {
     slug: 'philly-streets',
@@ -58,6 +65,7 @@ export const photos: PhotoProject[] = [
       'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=85',
     ],
     tags: ['Street', 'Urban', 'Documentary'],
+    featured: true,
   },
   {
     slug: 'architecture-studies',
@@ -74,5 +82,9 @@ export const photos: PhotoProject[] = [
       'https://images.unsplash.com/photo-1565618754657-86de4e3e7b48?w=1400&q=85',
     ],
     tags: ['Architecture', 'Abstract', 'Geometry'],
+    featured: false,
   },
 ];
+
+/** Portrait used on the About page. Upload one image to Portfolio/_about/ in Cloudinary. */
+export const aboutPhoto: string | null = null;

@@ -1,13 +1,9 @@
 import Link from "next/link";
-import { MAIN_SITE_URL } from "@/lib/constants";
-
-const socials = [
-  { label: "Instagram", href: "https://instagram.com/anugraha" },
-  { label: "Vsco",      href: "https://vsco.co/anugraha"       },
-];
+import { SITE, PERSON, SOCIALS, CONTACT } from "@/config/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const footerSocials = SOCIALS.filter((s) => s.show.includes("footer"));
 
   return (
     <footer className="relative z-10 border-t border-white/[0.06] mt-32">
@@ -15,22 +11,22 @@ export function Footer() {
         <div>
           <div className="flex items-baseline gap-0">
             <span className="font-display font-bold text-xs tracking-[0.18em] uppercase text-foreground/50">
-              ANUGRAHA
+              {PERSON.handle}
             </span>
             <span className="font-mono text-xs text-accent/50">.ART</span>
           </div>
           <p className="text-[10px] font-mono text-muted mt-1">
-            © {year} · Philadelphia, PA · All rights reserved
+            © {year} · {PERSON.location} · All rights reserved
           </p>
         </div>
 
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Footer links">
-          {socials.map((s) => (
+          {footerSocials.map((s) => (
             <a
               key={s.label}
               href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={s.href.startsWith("mailto") ? undefined : "_blank"}
+              rel={s.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
               className="text-[11px] font-mono text-muted hover:text-accent transition-colors duration-200"
             >
               {s.label} ↗
@@ -38,7 +34,7 @@ export function Footer() {
           ))}
           <span className="text-white/[0.06] hidden sm:inline">|</span>
           <a
-            href={MAIN_SITE_URL}
+            href={SITE.mainSiteUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[11px] font-mono text-muted hover:text-accent transition-colors duration-200"
@@ -56,4 +52,3 @@ export function Footer() {
     </footer>
   );
 }
-
