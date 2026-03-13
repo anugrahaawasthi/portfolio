@@ -39,7 +39,7 @@ function MagneticLink({
   const sx = useSpring(x, { stiffness: 180, damping: 14 });
   const sy = useSpring(y, { stiffness: 180, damping: 14 });
 
-  function onMove(e: React.MouseEvent) {
+  function onMove(e: React.PointerEvent) {
     if (!ref.current) return;
     const r = ref.current.getBoundingClientRect();
     x.set((e.clientX - r.left - r.width / 2) * 0.38);
@@ -52,8 +52,8 @@ function MagneticLink({
       ref={ref}
       href={href}
       style={{ x: sx, y: sy }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
       className={className}
     >
       {children}
@@ -81,7 +81,7 @@ function GridCell({
   const rX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 180, damping: 22 });
   const rY = useSpring(useTransform(mx, [-0.5, 0.5], [-7, 7]), { stiffness: 180, damping: 22 });
 
-  function onMove(e: React.MouseEvent) {
+  function onMove(e: React.PointerEvent) {
     if (!ref.current) return;
     const r = ref.current.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
@@ -95,8 +95,8 @@ function GridCell({
     <motion.div
       ref={ref}
       style={{ rotateX: rX, rotateY: rY, transformPerspective: 900 }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-40px" }}
@@ -198,9 +198,9 @@ export default function HomePage() {
   const cursorGlow = useMotionTemplate`radial-gradient(520px circle at ${cursorX}px ${cursorY}px, rgba(5,217,232,0.055), transparent 42%)`;
 
   useEffect(() => {
-    const move = (e: MouseEvent) => { cursorX.set(e.clientX); cursorY.set(e.clientY); };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
+    const move = (e: PointerEvent) => { cursorX.set(e.clientX); cursorY.set(e.clientY); };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
   }, [cursorX, cursorY]);
 
   // ── Drag reel ─────────────────────────────────────────────────────
@@ -455,7 +455,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════ DRAG REEL ══════════════════════ */}
-      {projects.length > 0 && <section className="py-16">
+      {projects.length > 0 && <section className="relative py-16">
         <div className="container-pad mb-5 flex items-center justify-between">
           <FadeIn from="none">
             <span className="text-[9px] font-mono text-muted/45 tracking-[0.5em] uppercase">
@@ -479,6 +479,7 @@ export default function HomePage() {
             dragTransition={{ bounceStiffness: 120, bounceDamping: 20 }}
             className="flex gap-4 cursor-grab active:cursor-grabbing"
             whileTap={{ cursor: "grabbing" }}
+            style={{ touchAction: "none" }}
           >
             {projects.map((p) => (
               <ReelCard key={p.slug} project={p} />

@@ -38,14 +38,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    "slug": "Philly Skyline 2025",
-    "title": "Skyline",
+    "slug": "philadelphia-skyline-2025",
+    "title": "Philly Skyline 2025",
     "year": "2025",
     "tags": [
       "Night",
       "Street"
     ],
-    "description": "Taken from Spring Garden St. by the Art Museum.",
+    "description": "Taken from Spring Garden St bridge, by the Art Museum.",
     "gear": "Sony α6400 · Sigma 16mm f/1.4",
     "coverImage": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
     "images": [
