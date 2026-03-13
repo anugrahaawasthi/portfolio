@@ -38,25 +38,19 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    "slug": "philadelphia-skyline-2025",
-    "title": "Philly Skyline 2025",
-    "year": "2025",
+    "slug": "philadelphia-skyline-2026",
+    "title": "Philadelphia Skyline 2026",
+    "year": "2026",
     "tags": [
       "Night",
       "Street"
     ],
     "description": "Taken from Spring Garden St bridge, by the Art Museum.",
-    "gear": "Sony α6400 · Sigma 16mm f/1.4",
-    "coverImage": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
+    "gear": "Sony α7CR · Sony FE G Master 16-35mm f/2.8 Lens",
+    "coverImage": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1773368744/DSC00099_tgivgy.jpg",
     "images": [
       {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg"
-      },
-      {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820638/DSC02355_wvpxiv.jpg"
-      },
-      {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820637/DSC02372_dp1cxc.jpg"
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1773368744/DSC00099_tgivgy.jpg"
       }
     ],
     "featured": true,

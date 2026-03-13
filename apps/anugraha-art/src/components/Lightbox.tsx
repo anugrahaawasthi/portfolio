@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { cloudinaryLightboxLoader, getFullResWatermarkedUrl } from "@/lib/cloudinary-loader";
 
 export interface LightboxImage {
   src: string;
@@ -50,31 +51,20 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
 
   const current = images[idx];
 
+  // Full-resolution watermarked URL for the "View full resolution" link
+  const fullResUrl = getFullResWatermarkedUrl(current.src);
+
   return (
+    // z-[300] ensures this always renders above the site header (z-50)
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="fixed inset-0 z-[200] bg-black/95 backdrop-blur-sm flex flex-col items-center justify-center"
+      className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-sm flex flex-col items-center justify-center"
       onClick={onClose}
     >
-      {/* Close */}
-      <button
-        className="absolute top-5 right-5 w-9 h-9 flex items-center justify-center text-white/40 hover:text-accent transition-colors duration-200 z-10"
-        onClick={onClose}
-        aria-label="Close lightbox"
-      >
-        <X size={18} />
-      </button>
-
-      {/* Counter */}
-      <div className="absolute top-5 left-5 text-[10px] font-mono text-white/30 tracking-[0.3em]">
-        {String(idx + 1).padStart(2, "0")} /{" "}
-        {String(images.length).padStart(2, "0")}
-      </div>
-
-      {/* Image */}
+      {/* Image — stop click propagation so clicks on the image don't close */}
       <div
         className="relative flex-1 w-full flex items-center justify-center px-16 py-8"
         onClick={(e) => e.stopPropagation()}
@@ -92,8 +82,10 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
             <Image
               src={current.src}
               alt={current.alt ?? current.caption ?? ""}
+              loader={cloudinaryLightboxLoader}
               width={1400}
               height={900}
+              sizes="(max-width: 768px) 100vw, 90vw"
               className="object-contain max-h-[80vh] w-auto rounded-sm"
               style={{ maxHeight: "80vh" }}
               priority
@@ -102,21 +94,54 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
         </AnimatePresence>
       </div>
 
-      {/* Caption */}
-      <AnimatePresence mode="wait">
-        {current.caption && (
-          <motion.p
-            key={`caption-${idx}`}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, delay: 0.1 }}
-            className="pb-8 text-[11px] font-mono text-white/30 tracking-wider text-center px-4"
+      {/* Bottom bar — counter · caption · full-res link · close
+          Kept away from the top so it never overlaps the fixed site header */}
+      <div
+        className="w-full flex items-center justify-between gap-4 px-5 pb-6 pt-3"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Left: counter + caption */}
+        <div className="flex items-center gap-4 min-w-0">
+          <span className="shrink-0 text-[10px] font-mono text-white/30 tracking-[0.3em]">
+            {String(idx + 1).padStart(2, "0")}&nbsp;/&nbsp;{String(images.length).padStart(2, "0")}
+          </span>
+          <AnimatePresence mode="wait">
+            {current.caption && (
+              <motion.span
+                key={`caption-${idx}`}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, delay: 0.08 }}
+                className="text-[11px] font-mono text-white/30 tracking-wider truncate"
+              >
+                {current.caption}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Right: full-res link + close button */}
+        <div className="shrink-0 flex items-center gap-1">
+          <a
+            href={fullResUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-white/40 hover:text-accent border border-white/[0.08] hover:border-accent/30 transition-colors duration-200 rounded-sm"
+            aria-label="View full resolution image (opens in new tab)"
           >
-            {current.caption}
-          </motion.p>
-        )}
-      </AnimatePresence>
+            <ExternalLink size={11} />
+            Full res
+          </a>
+          <button
+            className="w-9 h-9 flex items-center justify-center text-white/40 hover:text-accent transition-colors duration-200 ml-1"
+            onClick={onClose}
+            aria-label="Close lightbox"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </div>
 
       {/* Navigation arrows */}
       {images.length > 1 && (
@@ -140,4 +165,3 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
     </motion.div>
   );
 }
-

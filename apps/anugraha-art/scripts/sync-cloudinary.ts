@@ -221,7 +221,7 @@ async function sync() {
   projects.sort((a, b) => {
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
-    return parseInt(b.year) - parseInt(a.year);
+    return parseInt(b.year ?? "0") - parseInt(a.year ?? "0");
   });
 
   // 4. Fetch the About page portrait from the reserved _about folder
