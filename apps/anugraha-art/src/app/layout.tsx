@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Syne, Inter } from "next/font/google";
+import { SessionProvider } from "next-auth/react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { AdminTrigger } from "@/components/AdminTrigger";
 import { SITE, PERSON } from "@/config/site";
 import "./globals.css";
 
@@ -40,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} ${inter.variable}`}>
       <body className="bg-background text-foreground font-sans antialiased overflow-x-hidden">
+        <SessionProvider>
         {/* ── Persistent atmospheric layers ── */}
         <ScrollProgressBar />
         <BackgroundFX />
@@ -68,6 +71,8 @@ export default function RootLayout({
         <SiteHeader />
         <main className="relative z-10 pt-16">{children}</main>
         <Footer />
+        <AdminTrigger />
+        </SessionProvider>
       </body>
     </html>
   );

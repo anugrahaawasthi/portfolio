@@ -3,22 +3,36 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import { cloudinaryLightboxLoader, getFullResWatermarkedUrl } from "@/lib/cloudinary-loader";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { cloudinaryLightboxLoader } from "@/lib/cloudinary-loader";
+
+export interface ExifData {
+  camera?:      string;
+  lens?:        string;
+  focalLength?: string;
+  aperture?:    string;
+  shutter?:     string;
+  iso?:         string;
+  datetime?:    string;
+}
 
 export interface LightboxImage {
-  src: string;
+  src:      string;
   caption?: string;
-  alt?: string;
+  alt?:     string;
+  width?:   number;
+  height?:  number;
+  exif?:    ExifData;
 }
 
 interface LightboxProps {
-  images: LightboxImage[];
+  images:       LightboxImage[];
   initialIndex: number;
-  onClose: () => void;
+  onClose:      () => void;
+  isProtected?: boolean;
 }
 
-export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
+export function Lightbox({ images, initialIndex, onClose, isProtected = false }: LightboxProps) {
   const [idx, setIdx] = useState(initialIndex);
   const [dir, setDir] = useState<1 | -1>(1);
 
@@ -43,16 +57,8 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
     return () => window.removeEventListener("keydown", handler);
   }, [onClose, prev, next]);
 
-  // Body scroll lock
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
 
   const current = images[idx];
-
-  // Full-resolution watermarked URL for the "View full resolution" link
-  const fullResUrl = getFullResWatermarkedUrl(current.src);
 
   return (
     // z-[300] ensures this always renders above the site header (z-50)
@@ -61,12 +67,29 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-sm flex flex-col items-center justify-center"
+      className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-sm flex flex-col"
       onClick={onClose}
     >
-      {/* Image — stop click propagation so clicks on the image don't close */}
+      {/* ── Top bar: counter (left) + X close (right) ── */}
       <div
-        className="relative flex-1 w-full flex items-center justify-center px-16 py-8"
+        className="w-full flex items-center justify-between px-5 pt-5 pb-3 shrink-0"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <span className="text-[10px] font-mono text-white/30 tracking-[0.3em]">
+          {String(idx + 1).padStart(2, "0")}&nbsp;/&nbsp;{String(images.length).padStart(2, "0")}
+        </span>
+        <button
+          className="w-9 h-9 flex items-center justify-center text-white/40 hover:text-accent transition-colors duration-200"
+          onClick={onClose}
+          aria-label="Close lightbox"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      {/* ── Image ── */}
+      <div
+        className="relative flex-1 w-full flex items-center justify-center px-16 py-4 min-h-0"
         onClick={(e) => e.stopPropagation()}
       >
         <AnimatePresence mode="wait" custom={dir}>
@@ -77,7 +100,7 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
             animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, x: dir * -40, filter: "blur(6px)" }}
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            className="relative max-h-[80vh] max-w-full"
+            className="relative max-h-full max-w-full"
           >
             <Image
               src={current.src}
@@ -86,25 +109,20 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
               width={1400}
               height={900}
               sizes="(max-width: 768px) 100vw, 90vw"
-              className="object-contain max-h-[80vh] w-auto rounded-sm"
-              style={{ maxHeight: "80vh" }}
+              className="object-contain max-h-[75vh] w-auto rounded-sm"
+              style={{ maxHeight: "75vh" }}
               priority
             />
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* Bottom bar — counter · caption · full-res link · close
-          Kept away from the top so it never overlaps the fixed site header */}
+      {/* ── Bottom bar: caption · EXIF · full-res link ── */}
       <div
-        className="w-full flex items-center justify-between gap-4 px-5 pb-6 pt-3"
+        className="w-full flex items-end justify-between gap-4 px-5 pt-3 pb-6 shrink-0"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Left: counter + caption */}
-        <div className="flex items-center gap-4 min-w-0">
-          <span className="shrink-0 text-[10px] font-mono text-white/30 tracking-[0.3em]">
-            {String(idx + 1).padStart(2, "0")}&nbsp;/&nbsp;{String(images.length).padStart(2, "0")}
-          </span>
+        <div className="flex flex-col gap-1 min-w-0">
           <AnimatePresence mode="wait">
             {current.caption && (
               <motion.span
@@ -119,28 +137,45 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
               </motion.span>
             )}
           </AnimatePresence>
+
+          <AnimatePresence mode="wait">
+            {current.exif && (() => {
+              const parts = [
+                current.exif.camera,
+                current.exif.lens,
+                current.exif.focalLength,
+                current.exif.aperture,
+                current.exif.shutter,
+                current.exif.iso && `ISO ${current.exif.iso}`,
+              ].filter(Boolean);
+              return parts.length ? (
+                <motion.p
+                  key={`exif-${idx}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, delay: 0.12 }}
+                  className="text-[9px] font-mono text-white/20 tracking-wider truncate"
+                >
+                  {parts.join(" · ")}
+                </motion.p>
+              ) : null;
+            })()}
+          </AnimatePresence>
         </div>
 
-        {/* Right: full-res link + close button */}
-        <div className="shrink-0 flex items-center gap-1">
+        {/* Full-res link — only for non-protected series */}
+        {!isProtected && (
           <a
-            href={fullResUrl}
+            href={current.src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-white/40 hover:text-accent border border-white/[0.08] hover:border-accent/30 transition-colors duration-200 rounded-sm"
-            aria-label="View full resolution image (opens in new tab)"
+            className="shrink-0 text-[10px] font-mono text-white/25 hover:text-accent transition-colors duration-200 tracking-wider"
+            onClick={(e) => e.stopPropagation()}
           >
-            <ExternalLink size={11} />
-            Full res
+            Full res ↗
           </a>
-          <button
-            className="w-9 h-9 flex items-center justify-center text-white/40 hover:text-accent transition-colors duration-200 ml-1"
-            onClick={onClose}
-            aria-label="Close lightbox"
-          >
-            <X size={18} />
-          </button>
-        </div>
+        )}
       </div>
 
       {/* Navigation arrows */}

@@ -179,7 +179,7 @@ async function sync() {
   photos.sort((a, b) => {
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
-    return parseInt(b.year) - parseInt(a.year);
+    return parseInt(b.year ?? "0") - parseInt(a.year ?? "0");
   });
 
   // Fetch About page portrait from _about folder

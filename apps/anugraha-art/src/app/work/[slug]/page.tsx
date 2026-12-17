@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <section className="container-pad pb-16">
         {project.images.length > 0 ? (
           <FadeIn distance={14} delay={0.1}>
-            <ImageGrid images={project.images} showHero />
+            <ImageGrid images={project.images} showHero isProtected={project.protected} />
           </FadeIn>
         ) : (
           <FadeIn>

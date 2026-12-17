@@ -28,9 +28,9 @@ export const SITE = {
 
 // ─── Contact ──────────────────────────────────────────────────────────────────
 export const CONTACT = {
-  email:     "hello@anugraha.art",
-  emailHref: "mailto:hello@anugraha.art",
-  printInquiryHref: "mailto:hello@anugraha.art?subject=Print%20inquiry",
+  email:     "hello@yourdomain.com",
+  emailHref: "mailto:hello@yourdomain.com",
+  printInquiryHref: "mailto:hello@yourdomain.com?subject=Print%20inquiry",
 } as const;
 
 // ─── Social links ─────────────────────────────────────────────────────────────
@@ -69,13 +69,13 @@ export const HERO = {
 
 // ─── About / bio ──────────────────────────────────────────────────────────────
 export const BIO = {
-  short: `Amateur photographer based in ${PERSON.location}. I shoot what moves me — mostly at night, in the cold, or in the in-between hours when a city hasn't decided yet what it wants to be.`,
+  short: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.",
   paragraphs: [
-    `I started seriously photographing in 2019, mostly on the streets of Philly. The city has been my primary subject ever since — its grit, its contradictions, the way it holds its history and its decay in the same frame without apology.`,
-    `By day I work as a Software Engineer. Photography is the counterweight — where engineering asks for precision and repeatability, photography rewards the unrepeatable moment. I'm interested in the image that couldn't have been planned.`,
-    `I shoot on Nikon Z-system mirrorless. Most work is done in low light, often at high ISO, without flash. I print occasionally and am developing a fine art prints collection.`,
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis.",
   ],
-  statement: `"I am interested in the interval before the subject settles into performing. The city in the hour before it wakes up. Light that exists for thirty seconds and then is gone."`,
+  statement: `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`,
 } as const;
 
 // ─── Gear ─────────────────────────────────────────────────────────────────────
@@ -100,7 +100,7 @@ export const GEAR = [
 
 // ─── Prints page copy ─────────────────────────────────────────────────────────
 export const PRINTS = {
-  bodyCopy: "A limited collection of archival-quality fine art prints is in development. Each print will be hand-selected, numbered, and signed.",
+  bodyCopy: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
   ctaLabel: "Notify me when available",
   footerNote: `Or email ${CONTACT.email}`,
 } as const;
@@ -116,7 +116,7 @@ export const CONTACT_CHANNELS = [
   {
     label:       "Instagram",
     value:       "@anugraha_awasthi",
-    href:        "https://instagram.com/anugraha_awasthi",
+    href:        "https://www.instagram.com/anugraha_awasthi",
     description: "Latest work and behind-the-scenes.",
   },
 ] as const;

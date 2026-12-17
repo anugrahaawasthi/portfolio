@@ -144,3 +144,21 @@ scripts/
 ## Deployment
 
 Deploy to Vercel. Add all environment variables from `.env.example` to your Vercel project settings. Vercel will redeploy automatically whenever the GitHub Action commits updated data.
+
+---
+
+## Making it your own
+
+If you've cloned this repo and want to swap in your own identity:
+
+1. **`config/site.ts`** — copy from `config/site.example.ts`, fill in your name, location, socials, bio, domain, and art site URL. Every personal string on the site flows from this file — no hunting through page components.
+
+2. **`.env`** — copy from `.env.example`, fill in Cloudinary credentials and your photography site URL.
+
+3. **Cloudinary** — create a root folder (default: `Portfolio`), upload your photos following the folder structure above. Fill in context fields on cover images.
+
+4. **`data/projects.ts`** — edit manually to add your engineering projects. Each project needs a `slug`, `title`, `description`, `tags`, `coverImage`, and optionally `year`, `liveUrl`, `repoUrl`. The `coverImage` can be a Cloudinary URL or any image URL.
+
+5. **GitHub Actions failsafe** *(optional)* — add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as GitHub repository secrets if you want the daily photo auto-sync backstop to work.
+
+6. **Deploy** — connect to a Vercel project, add env vars from `.env.example`, deploy. Add a Vercel deploy hook (Settings → Git → Deploy Hooks) if you want the anugraha-art uploader to trigger a rebuild of this site when new photos are uploaded.

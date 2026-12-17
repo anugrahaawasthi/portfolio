@@ -73,6 +73,7 @@ Set these via **Cloudinary dashboard → select image → Edit → Context (Cust
 | `tags` | `Night\|Street` | Pipe-separated. Must match values in `src/data/tags.ts`. Used for filtering on `/work`. |
 | `featured` | `true` | Set to `true` to include this series in the homepage featured grid. |
 | `hero` | `true` | Set to `true` on **one series only** — its cover becomes the landing page hero background. Falls back to the first featured series if none is set. |
+| `protected` | `true` | Set to `true` if this series was uploaded at reduced resolution via the admin uploader's Protected toggle. Enables the watermarked JPEG download button in the lightbox. Do not set manually — the uploader sets this automatically. |
 | `caption` | `Market St overpass, 1:14 AM` | Caption for the cover image in the lightbox. |
 
 ### All other images
@@ -157,3 +158,28 @@ scripts/
 ## Deployment
 
 Deploy to Vercel. Add all environment variables from `.env.example` to your Vercel project settings. Vercel will redeploy automatically whenever the GitHub Action commits updated data.
+
+---
+
+## Making it your own
+
+If you've cloned this repo and want to swap in your own identity:
+
+1. **`src/config/site.ts`** — copy from `src/config/site.example.ts`, fill in your name, location, socials, bio, gear, and domain. Every personal string on the site (hero, about page, contact, footer) flows from this file.
+
+2. **`.env`** — copy from `.env.example`, fill in:
+   - Cloudinary credentials (`CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`) — used by the sync script, the GitHub Actions failsafe, and the admin uploader. One key pair covers everything.
+   - Google OAuth credentials (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `AUTH_SECRET`) — for the admin panel.
+   - `ADMIN_EMAIL` — your Google account email. Only this address can sign in to `/admin`.
+   - `VERCEL_DEPLOY_HOOK_URL` — triggers a rebuild when you click "Run Sync" in the admin panel (Vercel → Settings → Git → Deploy Hooks).
+   - `MAIN_SITE_VERCEL_DEPLOY_HOOK_URL` *(optional)* — triggers a rebuild of your engineering site too. Leave blank if you don't have one.
+
+3. **Cloudinary** — create a root folder (default: `Portfolio`), upload photos with the folder structure above, tag cover images, fill in context fields.
+
+4. **`src/data/tags.ts`** — edit to match your own tagging taxonomy. Tags must match what you set in Cloudinary context fields.
+
+5. **GitHub Actions failsafe** *(optional)* — add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as GitHub repository secrets. The workflow runs daily at 6 AM UTC and on every push to main as a backstop.
+
+6. **Deploy** — connect to a Vercel project, add all env vars from `.env.example`. The build command (`npm run build`) automatically runs the Cloudinary sync before building Next.js.
+
+7. **Admin panel** — sign in with your Google account (`ADMIN_EMAIL`) to access `/admin`. From there you can upload photos, fill in metadata, and trigger a site rebuild — all without touching the codebase.
