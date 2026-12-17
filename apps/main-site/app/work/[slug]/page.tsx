@@ -157,7 +157,18 @@ export default async function ProjectDetailPage({ params }: Props) {
                     Live ↗
                   </a>
                 )}
-                {!project.links.github && !project.links.live && (
+                {project.links.repos?.map((r) => (
+                  <a
+                    key={r.href}
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-acc"
+                  >
+                    {r.label} ↗
+                  </a>
+                ))}
+                {!project.links.github && !project.links.live && !project.links.repos?.length && (
                   <p className="text-sm text-muted">{project.linkNote ?? "No public link"}</p>
                 )}
               </div>

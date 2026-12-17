@@ -103,7 +103,7 @@ export const ABOUT = {
   currently: [
     "Car-testing the CarPlay map on my A7's cluster",
     "Running agents that talk over a shared mailbox and Matrix",
-    "A private assistant with shared graph memory in my home lab",
+    "My own J.A.R.V.I.S., with memory shared across AI providers, in my home lab",
   ],
   tools: [
     "Python", "TypeScript", "Go", "Java", "C",
