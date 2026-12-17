@@ -24,6 +24,7 @@ export default function AboutPage() {
         </FadeIn>
         <FadeIn delay={0.12} distance={28}>
           <h1
+            data-admin-trigger
             className="font-display font-black tracking-tight leading-[0.92]"
             style={{ fontSize: "clamp(2.2rem, 7vw, 6.5rem)" }}
           >

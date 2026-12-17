@@ -38,7 +38,6 @@ export const SOCIALS = [
   { label: "GitHub",       href: "https://github.com/anugrahaawasthi" },
   { label: "LinkedIn",     href: LINKEDIN_URL                         },
   { label: "anugraha.art", href: SITE.artSiteUrl                      },
-  { label: "Email",        href: "mailto:hello@yourdomain.com"        },
 ] as const;
 
 /** Subset shown in the mobile menu */
@@ -115,15 +114,8 @@ export const ABOUT = {
 
 // ─── Contact page ─────────────────────────────────────────────────────────────
 export const CONTACT = {
-  email:      "hello@yourdomain.com",
-  subheading: "Questions about a project, or something you'd like to build together? Send a note.",
+  subheading: "Questions about a project, or something you'd like to build together? LinkedIn is the quickest way to reach me.",
   channels: [
-    {
-      label:       "Email",
-      value:       "hello@yourdomain.com",
-      href:        "mailto:hello@yourdomain.com",
-      description: "Best for project inquiries or general conversation.",
-    },
     {
       label:       "LinkedIn",
       value:       "linkedin.com/in/anugraha-awasthi",

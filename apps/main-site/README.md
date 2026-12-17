@@ -101,9 +101,9 @@ These credentials are **only used by the sync script** (`npm run sync`), which r
 
 ## GitHub Actions automation
 
-A workflow at `.github/workflows/sync-cloudinary.yml` (in the repo root) automates syncing:
+A workflow at `.github/workflows/sync-photos-main-site.yml` (in the monorepo root) automates syncing:
 
-- **Manual trigger:** GitHub → Actions → "Sync Cloudinary Photos" → Run workflow.
+- **Manual trigger:** GitHub → Actions → "Sync Cloudinary photos (main-site)" → Run workflow.
 - **Scheduled:** Runs daily at 6 AM UTC.
 
 Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as repository secrets (Settings → Secrets and variables → Actions). The action commits updated data files and triggers a Vercel redeploy automatically.

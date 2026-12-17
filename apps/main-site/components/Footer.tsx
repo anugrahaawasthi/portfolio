@@ -1,6 +1,6 @@
 import { SOCIALS, FOOTER } from "@/config/site";
 
-const footerSocials = SOCIALS.filter((s) => s.label !== "Email");
+const footerSocials = SOCIALS;
 
 export function Footer() {
   const year = new Date().getFullYear();

@@ -139,7 +139,7 @@ export const projects: Project[] = [
     status: "In use",
     stack: ["Python", "Matrix", "Synapse", "Claude Code"],
     summary:
-      "A private Matrix server where I chat with {{TODO: agent count}} agents, bridged into Claude Code.",
+      "A private Matrix server where I chat with my {{TODO: agent count}} agents, bridged into Claude Code.",
     problem:
       "I wanted to talk to my agents from an ordinary chat app, and let them talk to each other, without putting the conversation on a public service.",
     built: [
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       "Mention-only, so a shared room doesn't turn into every agent answering every message.",
     ],
     statusNote:
-      "In use with {{TODO: agent count}} agents. The bridge's repository isn't public yet.",
+      "In use with my {{TODO: agent count}} agents. The bridge's repository isn't public yet.",
     // TODO: add links.github (matrix-claude-channel) once the repo is public
     links: {},
     linkNote: "Code not public yet",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     slug: "counter-stats",
     title: "Counter-Stats",
     group: "research",
-    context: "{{TODO: course name}}",
+    context: "Coursework {{TODO: course name}}",
     status: "Paper",
     stack: ["Go", "D3.js", "Data visualization"],
     summary:
@@ -253,7 +253,7 @@ export const projects: Project[] = [
       "The paper, co-written with Cherry Bommu.",
     ],
     decisions: ["Handle the halftime side swap in the parser, so every kill stays with the right team."],
-    statusNote: "Paper for {{TODO: course name}}.",
+    statusNote: "Written as coursework {{TODO: course name}}.",
     links: { github: "https://github.com/anugrahaawasthi/cs2-demo-parse" },
     featured: true,
   },
@@ -263,7 +263,7 @@ export const projects: Project[] = [
     slug: "age-of-acquisition",
     title: "Age of acquisition vs. word frequency",
     group: "research",
-    context: "{{TODO: course name}}",
+    context: "Coursework {{TODO: course name}}",
     status: "Paper",
     stack: ["PsychoPy", "Lexical decision", "Psycholinguistics"],
     summary:
@@ -275,7 +275,7 @@ export const projects: Project[] = [
       "The paper reporting the study.",
     ],
     decisions: [],
-    statusNote: "Paper for {{TODO: course name}}.",
+    statusNote: "Written as coursework {{TODO: course name}}.",
     links: {},
     featured: false,
   },

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageWrapper } from "@/components/PageWrapper";
-import { ContactForm } from "@/components/ContactForm";
 import { PERSON, CONTACT } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -22,16 +21,10 @@ export default function ContactPage() {
 
       {/* Content */}
       <section className="container-pad pb-12">
-        <div className="grid grid-cols-1 gap-16 border-t border-border pt-10 md:grid-cols-2">
-          {/* Contact form */}
-          <div>
-            <p className="label mb-8">Send a message</p>
-            <ContactForm />
-          </div>
-
+        <div className="max-w-xl border-t border-border pt-10">
           {/* Channels */}
           <div>
-            <p className="label mb-4">Or reach me at</p>
+            <p className="label mb-4">Reach me at</p>
             <div>
               {CONTACT.channels.map((c) => (
                 <a
