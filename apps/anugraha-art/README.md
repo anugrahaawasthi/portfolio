@@ -106,9 +106,9 @@ These credentials are **only used by the sync script** (`npm run sync`), which r
 
 ## GitHub Actions automation
 
-A workflow at `.github/workflows/sync-cloudinary.yml` automates syncing:
+A workflow at `.github/workflows/sync-photos-anugraha-art.yml` (in the monorepo root) automates syncing:
 
-- **Manual trigger:** GitHub → Actions → "Sync Cloudinary Photos" → Run workflow.
+- **Manual trigger:** GitHub → Actions → "Sync Cloudinary photos (anugraha-art)" → Run workflow.
 - **Scheduled:** Runs daily at 6 AM UTC as a backstop.
 
 Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as repository secrets (Settings → Secrets and variables → Actions). The action commits updated `src/data/projects.ts` and triggers a Vercel redeploy automatically.
@@ -148,10 +148,9 @@ src/
     utils.ts      cn() helper
 scripts/
   sync-cloudinary.ts   fetches Cloudinary data → writes src/data/projects.ts
-.github/
-  workflows/
-    sync-cloudinary.yml
 ```
+
+The sync workflow lives in the monorepo root: `.github/workflows/sync-photos-anugraha-art.yml`.
 
 ---
 
@@ -178,7 +177,7 @@ If you've cloned this repo and want to swap in your own identity:
 
 4. **`src/data/tags.ts`** — edit to match your own tagging taxonomy. Tags must match what you set in Cloudinary context fields.
 
-5. **GitHub Actions failsafe** *(optional)* — add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as GitHub repository secrets. The workflow runs daily at 6 AM UTC and on every push to main as a backstop.
+5. **GitHub Actions failsafe** *(optional)* — add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as GitHub repository secrets. The workflow runs daily at 6 AM UTC (or on demand from the Actions tab) as a backstop.
 
 6. **Deploy** — connect to a Vercel project, add all env vars from `.env.example`. The build command (`npm run build`) automatically runs the Cloudinary sync before building Next.js.
 

@@ -51,7 +51,7 @@ npm run lint        # ESLint
 
 - **Cloudinary-driven photos:** Each app's sync script fetches photo metadata from Cloudinary and writes it to a local data file before each build: `apps/main-site/data/photos.ts` and `apps/anugraha-art/src/data/projects.ts`. Don't hand-edit those two. `apps/main-site/data/projects.ts` (the engineering projects) is the exception: it is hand-edited, and the sync never touches it.
 - **Custom Cloudinary image loader:** Both apps use a custom loader defined in `next.config.ts` instead of the default Next.js image optimization.
-- **Deployment:** Vercel — GitHub Actions trigger Cloudinary syncs on content changes.
+- **Deployment:** Vercel, two projects that both deploy from this repo's `main`, with root directories `apps/main-site` (anugrahaawasthi.com) and `apps/anugraha-art` (anugraha.art). Pushing to `main` deploys both sites, so work on a branch. Two root workflows, `.github/workflows/sync-photos-main-site.yml` and `sync-photos-anugraha-art.yml`, re-sync each app's photo data daily (or on demand) and commit it to `main`.
 
 ## Key File Locations
 

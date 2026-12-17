@@ -1,0 +1,65 @@
+name: Sync Cloudinary photos (anugraha-art)
+
+# Regenerates apps/anugraha-art/src/data/projects.ts from Cloudinary and
+# commits it to main when it changed. Vercel builds also run the sync, so
+# this is a backstop that keeps the committed data current.
+
+on:
+  # One-click trigger from the GitHub Actions UI
+  workflow_dispatch:
+  # Daily at 6 AM UTC as a background safety net
+  schedule:
+    - cron: "0 6 * * *"
+
+# Both photo-sync workflows push to main: run them one at a time
+concurrency:
+  group: cloudinary-photo-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Fetch metadata & regenerate src/data/projects.ts
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/anugraha-art
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: apps/anugraha-art/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync photos from Cloudinary
+        run: npm run sync
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          # Optional repository variable. Unset today (an empty value), which
+          # is what the live data has been built with. Shared with main-site.
+          CLOUDINARY_FOLDER: ${{ vars.CLOUDINARY_FOLDER }}
+
+      - name: Commit and push if projects.ts changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/projects.ts
+          if git diff --staged --quiet; then
+            echo "✓ No changes detected — src/data/projects.ts is already up to date."
+          else
+            git commit -m "chore(anugraha-art): sync photos from Cloudinary [skip ci]"
+            # main may have moved during the run; the data file is ours alone
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "✓ src/data/projects.ts updated and pushed."
+          fi
