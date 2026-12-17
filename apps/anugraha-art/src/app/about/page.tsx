@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_PLACEHOLDERS } from "@/lib/placeholders";
 import Image from "next/image";
 import Link from "next/link";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
@@ -13,6 +15,9 @@ export const metadata: Metadata = {
 const aboutSocials = SOCIALS.filter((s) => s.show.includes("about"));
 
 export default function AboutPage() {
+  // Still placeholder copy: hidden on production until it's written.
+  if (!SHOW_PLACEHOLDERS) notFound();
+
   return (
     <>
       {/* Header */}

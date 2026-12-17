@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_PLACEHOLDERS } from "@/lib/placeholders";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
 import { PERSON, PRINTS, CONTACT } from "@/config/site";
 
@@ -8,6 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function PrintsPage() {
+  // Still placeholder copy: hidden on production until it's written.
+  if (!SHOW_PLACEHOLDERS) notFound();
+
   return (
     <section className="container-pad min-h-[85vh] flex flex-col justify-end pb-24 pt-28">
       <FadeInStagger stagger={0.1}>

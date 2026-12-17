@@ -1,5 +1,7 @@
 "use client";
 
+import { SHOW_PLACEHOLDERS } from "@/lib/placeholders";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -494,6 +496,8 @@ export default function HomePage() {
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent" />
       </section>}
 
+      {/* About-the-work statement is still placeholder copy: hidden on production. */}
+      {SHOW_PLACEHOLDERS && <>
       {/* ═══════════════════════════════════════════════ DIVIDER ════════════ */}
       <div className="container-pad">
         <hr className="divider" />
@@ -536,6 +540,7 @@ export default function HomePage() {
           </FadeInStagger>
     </div>
       </section>
+      </>}
     </>
   );
 }

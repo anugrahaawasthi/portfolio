@@ -35,10 +35,10 @@ export interface Project {
 
 export const GROUPS: { id: Group; label: string; blurb: string }[] = [
   { id: "projects",  label: "Projects",       blurb: "Built on my own time, mostly for my own car, agents and home lab." },
+  { id: "community", label: "Community",      blurb: "Open source at RPI." },
   { id: "work",      label: "At work",        blurb: "LLM systems in production." },
   { id: "pieces",    label: "Smaller pieces", blurb: "Guardrails for the agents above." },
   { id: "research",  label: "Papers",         blurb: "Coursework research." },
-  { id: "community", label: "Community",      blurb: "Open source at RPI." },
 ];
 
 export const projects: Project[] = [
@@ -297,7 +297,7 @@ export const projects: Project[] = [
     ],
     decisions: [],
     statusNote: "Student roles at RPI.",
-    links: {},
+    links: { github: "https://github.com/wtg/Shuttle-Tracker-Android" },
     featured: false,
   },
 ];
