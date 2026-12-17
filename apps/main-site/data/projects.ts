@@ -27,6 +27,8 @@ export interface Project {
   links: {
     github?: string;
     live?: string;
+    /** Several repositories, each shown as its own labelled button */
+    repos?: { label: string; href: string }[];
   };
   /** Shown where the code link would be while the repo is private */
   linkNote?: string;
@@ -160,31 +162,116 @@ export const projects: Project[] = [
     featured: true,
   },
 
-  // ─── 6. Private AI assistant (keep high level, unnamed) ───────────────────
+  // ─── 6. My own J.A.R.V.I.S. (memory-core + memory-backend are public) ───
   {
     slug: "private-ai-assistant",
-    title: "Private AI assistant",
+    title: "My own J.A.R.V.I.S.",
     group: "projects",
     context: "Personal · home lab",
     status: "Running at home",
-    stack: ["MCP", "Graph memory", "Home lab"],
+    stack: ["MCP", "TypeScript", "Python", "Hybrid search", "Home lab"],
     summary:
-      "A personal assistant on my own hardware, with one graph memory shared across AI providers over MCP.",
+      "A personal assistant on my own hardware, with one memory shared across AI providers over MCP.",
     problem:
       "Each AI provider keeps its own memory, so what one assistant learns about me and my work doesn't carry over to the next.",
     built: [
       "An assistant that runs in my home lab.",
-      "A graph memory that any assistant speaking MCP can read from and write to.",
-      "The same memory shared across providers, so switching models doesn't mean starting over.",
+      "memory-core: an MCP server that gives every AI platform one shared memory. Any MCP client can read and write observations (facts, preferences, decisions, project notes) and run hybrid keyword-and-vector search over my notes and past conversations.",
+      "memory-backend: the pipeline that feeds it. It turns Claude.ai exports into Obsidian notes with secrets redacted, indexes them for hybrid search with embeddings from a local model, and imports past conversations into Hermes as sessions.",
     ],
     decisions: [
       "Keep the memory on my own hardware.",
       "Use MCP as the interface, so the memory isn't tied to any one provider.",
+      "Redact API keys, tokens and private keys before anything is written to the notes.",
+      "Name every note by its content hash, so re-running an import never creates duplicates.",
+      "Keep memory-core a thin layer over the search engine, so the engine can be swapped out.",
     ],
-    statusNote: "Running at home. It's private, so there's no code to link.",
-    links: {},
-    linkNote: "Private",
+    statusNote: "Running at home. The memory layer is open source: memory-core and memory-backend.",
+    links: { repos: [
+        { label: "memory-core", href: "https://github.com/anugrahaawasthi/memory-core" },
+        { label: "memory-backend", href: "https://github.com/anugrahaawasthi/memory-backend" },
+      ] },
     featured: true,
+  },
+  // ─── Proffie LLM ───
+  {
+    slug: "proffie-llm",
+    title: "Proffie LLM",
+    group: "projects",
+    context: "Personal",
+    status: "In progress",
+    stack: ["JavaScript", "Python", "LiteLLM", "GBNF", "Fine-tuning"],
+    summary:
+      "Teaching an LLM to write ProffieOS lightsaber blade styles from a plain-English description.",
+    problem:
+      "ProffieOS blade styles, which drive the LEDs on custom lightsaber boards, are deeply nested C++ template expressions. The usual way to make one is a web generator full of dropdowns; there's no way to just describe the blade you want.",
+    built: [
+      "A generator that loads the fett263 style library's own JavaScript in jsdom and drives it the way a user would, producing real styles across all 349 base styles.",
+      "Stratified sampling in three tiers (every option at least once, pairwise combinations, then fully random), since about 15 layers allow over 300 million combinations.",
+      "An annotation step where an LLM, through LiteLLM, describes what makes each style distinctive, giving description-to-code pairs for fine-tuning.",
+      "A GBNF grammar for ProffieOS style code, checked against real styles, so a model's output can be held to valid syntax at inference.",
+    ],
+    decisions: [
+      "Run the site's own generation code instead of reimplementing it, so every training example is a style the real tool would produce.",
+      "Strip default effects before annotating, so descriptions only mention what's distinctive.",
+      "Keep annotation model-agnostic through LiteLLM, so it runs on Claude, a free hosted model or a local one.",
+    ],
+    statusNote: "The dataset generator and output grammar are done. Annotating the full dataset and fine-tuning are next.",
+    links: { github: "https://github.com/anugrahaawasthi/proffie-llm" },
+    featured: false,
+  },
+  // ─── anugrahaawasthi.com (this site) ───
+  {
+    slug: "anugrahaawasthi-com",
+    title: "anugrahaawasthi.com",
+    group: "projects",
+    context: "Personal · this site",
+    status: "Live",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    summary:
+      "This site: a portfolio with a phosphor-terminal look, where every project page comes from one data file.",
+    problem:
+      "I wanted one place that explains each project properly (the problem, what I built and the decisions behind it) without hand-building a page for every project.",
+    built: [
+      "A Next.js site where every project's page, card and listing is generated from a single typed data file.",
+      "A phosphor-terminal design with scanlines and a canvas background of ASCII characters that brighten around the pointer.",
+      "A photo section that pulls its series from Cloudinary at build time.",
+    ],
+    decisions: [
+      "Respect reduced-motion settings: the ASCII background draws a still frame and animations turn off.",
+      "Mark unfinished text with TODO markers that show while I'm editing and are stripped from production builds.",
+      "Self-host both fonts, Beon and Oxanium, under the SIL Open Font License, with their licenses shipped alongside.",
+    ],
+    statusNote: "Live. Its code is public, in the same monorepo and deployment pipeline as anugraha.art.",
+    links: { github: "https://github.com/anugrahaawasthi/portfolio/tree/main/apps/main-site", live: "https://anugrahaawasthi.com" },
+    featured: false,
+  },
+  // ─── anugraha.art ───
+  {
+    slug: "anugraha-art",
+    title: "anugraha.art",
+    group: "projects",
+    context: "Personal · photography",
+    status: "Live",
+    stack: ["Next.js", "Cloudinary", "NextAuth", "TypeScript", "Vercel"],
+    summary:
+      "My photography portfolio, with a hidden admin for uploading and publishing new photo series.",
+    problem:
+      "Publishing photos meant uploading to Cloudinary, filling in details by hand and redeploying. I wanted to upload a series and publish it in one go.",
+    built: [
+      "A Next.js gallery whose series, captions and EXIF details come from Cloudinary, synced at every build and by a daily GitHub Action.",
+      "A hidden admin, opened with a long-press and limited to my Google account, that reads EXIF in the browser, resizes and compresses photos, and uploads them to Cloudinary with signed requests.",
+      "A publish button that rebuilds both of my sites through Vercel deploy hooks.",
+      "Watermarked downloads for series marked as protected.",
+    ],
+    decisions: [
+      "Return a 404, not a login page, for the admin when signed out, so it doesn't advertise itself.",
+      "Resize and compress in the browser, before anything is uploaded.",
+      "Serve images through Cloudinary's CDN with a custom loader instead of Vercel's image optimization.",
+    ],
+    statusNote: "Live. Its code is public, in the same monorepo and deployment pipeline as anugrahaawasthi.com.",
+    links: { github: "https://github.com/anugrahaawasthi/portfolio/tree/main/apps/anugraha-art", live: "https://anugraha.art" },
+    featured: false,
   },
 
   // ─── 4. Smaller pieces ────────────────────────────────────────────────────
