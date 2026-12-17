@@ -34,7 +34,7 @@ export const NAV_LINKS = [
 // ─── Social links ─────────────────────────────────────────────────────────────
 export const SOCIALS = [
   { label: "GitHub",       href: "https://github.com/anugrahaawasthi"      },
-  { label: "LinkedIn",     href: "https://linkedin.com/in/anugrahaawasthi" },
+  { label: "LinkedIn",     href: "https://www.linkedin.com/in/anugraha-awasthi/" },
   { label: "anugraha.art", href: SITE.artSiteUrl                           },
   { label: "Email",        href: "mailto:hello@yourdomain.com"             },
 ] as const;
@@ -122,8 +122,8 @@ export const CONTACT = {
     },
     {
       label:       "LinkedIn",
-      value:       "linkedin.com/in/anugrahaawasthi",
-      href:        "https://linkedin.com/in/anugrahaawasthi",
+      value:       "linkedin.com/in/anugraha-awasthi",
+      href:        "https://www.linkedin.com/in/anugraha-awasthi/",
       description: "Professional background and experience.",
     },
     {
