@@ -45,8 +45,11 @@ jobs:
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
-          # Optional repository variable. Unset today (an empty value), which
-          # is what the live data has been built with. Shared with main-site.
+          # Repository variable, shared with main-site. Keep it equal to the
+          # Vercel projects' CLOUDINARY_FOLDER ("Portfolio"): every Vercel build
+          # re-syncs from that folder, so a different value here commits photo
+          # data that doesn't match the live site. Unset means the top level
+          # of the Cloudinary account, not the script's default.
           CLOUDINARY_FOLDER: ${{ vars.CLOUDINARY_FOLDER }}
 
       - name: Commit and push if projects.ts changed
