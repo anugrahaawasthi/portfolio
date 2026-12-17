@@ -24,24 +24,22 @@ export default function AboutPage() {
 
       {/* Main content */}
       <section className="container-pad pb-12">
-        <div className="grid grid-cols-1 gap-12 border-t border-border pt-10 md:grid-cols-[1fr_2fr] md:gap-16">
-          {/* Photo */}
+        <div className={`grid grid-cols-1 gap-12 border-t border-border pt-10 md:gap-16 ${aboutPhoto ? "md:grid-cols-[1fr_2fr]" : "max-w-3xl"}`}>
+          {/* Photo: shown once a portrait is uploaded to Cloudinary /_about/ */}
+          {aboutPhoto && (
           <div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-border bg-surface">
-              {aboutPhoto ? (
-                <Image
+              <Image
                   src={aboutPhoto}
                   alt={PERSON.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover"
                 />
-              ) : (
-                <div className="absolute inset-0 bg-surface" />
-              )}
             </div>
             <p className="label mt-3 text-center normal-case tracking-[0.04em]">{ABOUT.photoCaption}</p>
           </div>
+          )}
 
           {/* Bio */}
           <div className="space-y-6">

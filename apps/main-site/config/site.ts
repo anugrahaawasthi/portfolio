@@ -11,14 +11,14 @@ export const PERSON = {
   firstName: "Anugraha",
   lastName:  "Awasthi",
   initials:  "AA",
-  location:  "Philadelphia",
+  location:  "New Jersey",
   role:      "Software Engineer",
 } as const;
 
 // ─── Site metadata ────────────────────────────────────────────────────────────
 export const SITE = {
   domain:      "anugrahaawasthi.com",
-  description: `Software Engineer & Visual Storyteller based in ${PERSON.location}.`,
+  description: `Software Engineer & Amateur Photographer based in ${PERSON.location}.`,
   /** Photography site URL — used in nav, footer, and photography section */
   artSiteUrl:  process.env.NEXT_PUBLIC_ART_SITE_URL ?? "https://anugraha.art",
 } as const;
@@ -50,7 +50,7 @@ export const HERO = {
   /** Highlighted at the start of the tag line */
   role:      PERSON.role,
   /** The rest of the tag line, after the role */
-  tagRest:   ["Visual Storyteller", PERSON.location],
+  tagRest:   ["Amateur Photographer", PERSON.location],
   firstName: PERSON.firstName,
   lastName:  PERSON.lastName,
   lede:      "I build LLM systems for production, and run my own on hardware at home.",
