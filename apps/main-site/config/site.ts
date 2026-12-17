@@ -73,7 +73,7 @@ export const ABOUT_STRIP = {
   headingPlain:    "LLM systems in production,",
   /** Accented part of the heading */
   headingAccented: "agents and a car at home.",
-  body: "At Cigna I built a graph-backed policy agent and the evaluation pipeline my team adopted. On my own time my agents get a shared mailbox, a private chat and guardrails, and my Audi gets CarPlay directions on its cluster and HUD.",
+  body: "I'm an AI engineer who builds applied AI systems for production.",
 } as const;
 
 // ─── Photo page ───────────────────────────────────────────────────────────────
