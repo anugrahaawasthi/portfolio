@@ -1,3 +1,5 @@
+import { SHOW_PLACEHOLDERS } from "@/lib/placeholders";
+
 /**
  * ─────────────────────────────────────────────────────────────────
  *  SITE CONFIG  —  edit this file to update all personal details
@@ -10,8 +12,8 @@ export const PERSON = {
   name:         "Anugraha Awasthi",
   firstName:    "Anugraha",
   handle:       "ANUGRAHA",
-  location:     "Philadelphia, PA",
-  locationShort:"Philadelphia",
+  location:     "New Jersey",
+  locationShort:"New Jersey",
   role:         "Amateur Photographer",
   camera:       "Sony α7CR",
 } as const;
@@ -36,7 +38,7 @@ export const CONTACT = {
 // ─── Social links ─────────────────────────────────────────────────────────────
 type SocialPage = "footer" | "about" | "contact";
 
-export const SOCIALS: ReadonlyArray<{
+const ALL_SOCIALS: ReadonlyArray<{
   readonly label: string;
   readonly href: string;
   readonly show: readonly SocialPage[];
@@ -46,15 +48,23 @@ export const SOCIALS: ReadonlyArray<{
   { label: "Email",     href: CONTACT.emailHref,                show: ["about", "contact"] },
 ];
 
-export type SocialLabel = (typeof SOCIALS)[number]["label"];
+/** The template email is a placeholder, so production leaves it out. */
+export const SOCIALS = ALL_SOCIALS.filter((s) => SHOW_PLACEHOLDERS || s.label !== "Email");
+
+export type SocialLabel = (typeof ALL_SOCIALS)[number]["label"];
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
-export const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { href: "/work",    label: "Work"    },
   { href: "/prints",  label: "Prints"  },
   { href: "/about",   label: "About"   },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+/** About and Prints still hold placeholder copy, so production leaves them out. */
+export const NAV_LINKS = ALL_NAV_LINKS.filter(
+  (l) => SHOW_PLACEHOLDERS || (l.href !== "/about" && l.href !== "/prints")
+);
 
 // ─── Hero copy ────────────────────────────────────────────────────────────────
 export const HERO = {
@@ -106,7 +116,7 @@ export const PRINTS = {
 } as const;
 
 // ─── Contact page channels ────────────────────────────────────────────────────
-export const CONTACT_CHANNELS = [
+const ALL_CONTACT_CHANNELS = [
   {
     label:       "Email",
     value:       CONTACT.email,
@@ -120,6 +130,10 @@ export const CONTACT_CHANNELS = [
     description: "Latest work and behind-the-scenes.",
   },
 ] as const;
+
+export const CONTACT_CHANNELS = ALL_CONTACT_CHANNELS.filter(
+  (c) => SHOW_PLACEHOLDERS || c.label !== "Email"
+);
 
 // ─── Footer copy ──────────────────────────────────────────────────────────────
 export const FOOTER = {

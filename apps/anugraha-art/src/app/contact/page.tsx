@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
 import { PERSON, CONTACT, CONTACT_CHANNELS } from "@/config/site";
+import { SHOW_PLACEHOLDERS } from "@/lib/placeholders";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -68,7 +69,7 @@ export default function ContactPage() {
           ))}
         </FadeInStagger>
 
-        <FadeIn delay={0.4} distance={12} className="mt-16">
+        {SHOW_PLACEHOLDERS && <FadeIn delay={0.4} distance={12} className="mt-16">
           <a
             href={CONTACT.emailHref}
             className="group flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] border border-accent/20 hover:border-accent/50 hover:bg-accent/5 px-6 py-3 text-accent/60 hover:text-accent transition-all duration-200 w-fit"
@@ -76,7 +77,7 @@ export default function ContactPage() {
             Open email client
             <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </a>
-        </FadeIn>
+        </FadeIn>}
       </section>
     </>
   );

@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  // Placeholder sections are hidden on Vercel production builds only
+  // (see src/lib/placeholders.ts).
+  env: {
+    NEXT_PUBLIC_SHOW_PLACEHOLDERS: process.env.VERCEL_ENV === "production" ? "0" : "1",
+  },
   images: {
     // Use the Cloudinary loader so image transforms happen on Cloudinary's
     // CDN rather than Vercel's Image Optimisation API. This avoids spending

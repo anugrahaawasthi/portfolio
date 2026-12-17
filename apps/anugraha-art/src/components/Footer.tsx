@@ -15,7 +15,8 @@ export function Footer() {
             </span>
             <span className="font-mono text-xs text-accent/50">.ART</span>
           </div>
-          <p className="text-[10px] font-mono text-muted mt-1">
+          {/* Long-press opens the admin sign-in (see AdminTrigger). */}
+          <p data-admin-trigger className="text-[10px] font-mono text-muted mt-1 select-none">
             © {year} · {PERSON.location} · All rights reserved
           </p>
         </div>
