@@ -1,38 +1,12 @@
 import type { Metadata } from "next";
 import { PageWrapper } from "@/components/PageWrapper";
 import { ContactForm } from "@/components/ContactForm";
+import { PERSON, CONTACT } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Anugraha Awasthi.",
+  description: `Get in touch with ${PERSON.name}.`,
 };
-
-const channels = [
-  {
-    label: "Email",
-    value: "hello@anugraha.dev",
-    href: "mailto:hello@anugraha.dev",
-    description: "Best for project inquiries or general conversation.",
-  },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/anugraha",
-    href: "https://linkedin.com/in/anugraha",
-    description: "Professional background and experience.",
-  },
-  {
-    label: "GitHub",
-    value: "github.com/anugraha",
-    href: "https://github.com/anugraha",
-    description: "Open-source work and side projects.",
-  },
-  {
-    label: "Instagram",
-    value: "@anugraha",
-    href: "https://instagram.com/anugraha",
-    description: "Photography and visual work.",
-  },
-];
 
 export default function ContactPage() {
   return (
@@ -46,7 +20,7 @@ export default function ContactPage() {
           <span className="italic font-medium text-accent">talk</span>
         </h1>
         <p className="mt-6 text-base text-muted max-w-sm leading-relaxed">
-          Whether it&apos;s a project, a question, or just a hello — I read everything and reply to most things.
+          {CONTACT.subheading}
         </p>
       </section>
 
@@ -67,7 +41,7 @@ export default function ContactPage() {
           <div>
             <p className="text-xs uppercase tracking-wider text-muted mb-8">Or reach me at</p>
             <div className="space-y-6">
-              {channels.map((c) => (
+              {CONTACT.channels.map((c) => (
                 <a
                   key={c.label}
                   href={c.href}
@@ -95,4 +69,3 @@ export default function ContactPage() {
     </PageWrapper>
   );
 }
-

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CONTACT } from "@/config/site";
 
 interface FormState {
   name: string;
@@ -24,7 +25,7 @@ export function ContactForm() {
     // Opens mail client as a graceful fallback — swap for an API route or Resend/Formspree later
     const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:hello@anugraha.dev?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
     setTimeout(() => setStatus("sent"), 500);
   };
 

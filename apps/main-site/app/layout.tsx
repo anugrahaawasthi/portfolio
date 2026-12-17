@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { PERSON, SITE } from "@/config/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,15 +22,13 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Anugraha Awasthi",
-    template: "%s — Anugraha Awasthi",
+    default: PERSON.name,
+    template: `%s — ${PERSON.name}`,
   },
-  description:
-    "Software Engineer & Visual Storyteller. Building at the intersection of code and light.",
+  description: SITE.description,
   openGraph: {
-    title: "Anugraha Awasthi",
-    description:
-      "Software Engineer & Visual Storyteller. Building at the intersection of code and light.",
+    title: PERSON.name,
+    description: SITE.description,
     type: "website",
   },
 };
