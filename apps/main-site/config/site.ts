@@ -32,78 +32,81 @@ export const NAV_LINKS = [
 ] as const;
 
 // ─── Social links ─────────────────────────────────────────────────────────────
+export const LINKEDIN_URL = "https://www.linkedin.com/in/anugraha-awasthi/";
+
 export const SOCIALS = [
-  { label: "GitHub",       href: "https://github.com/anugrahaawasthi"      },
-  { label: "LinkedIn",     href: "https://linkedin.com/in/anugrahaawasthi" },
-  { label: "anugraha.art", href: SITE.artSiteUrl                           },
-  { label: "Email",        href: "mailto:hello@yourdomain.com"             },
+  { label: "GitHub",       href: "https://github.com/anugrahaawasthi" },
+  { label: "LinkedIn",     href: LINKEDIN_URL                         },
+  { label: "anugraha.art", href: SITE.artSiteUrl                      },
 ] as const;
 
 /** Subset shown in the mobile menu */
 export const MOBILE_MENU_SOCIALS = SOCIALS.filter((s) =>
-  ["GitHub", "anugraha.art"].includes(s.label)
+  ["GitHub", "LinkedIn", "anugraha.art"].includes(s.label)
 );
 
 // ─── Hero copy ────────────────────────────────────────────────────────────────
 export const HERO = {
-  eyebrow:   `${PERSON.role} · Visual Storyteller · ${PERSON.location}`,
+  /** Highlighted at the start of the tag line */
+  role:      PERSON.role,
+  /** The rest of the tag line, after the role */
+  tagRest:   ["Visual Storyteller", PERSON.location],
   firstName: PERSON.firstName,
   lastName:  PERSON.lastName,
-  tagline:   [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
-  ],
+  lede:      "I build LLM systems for production, and run my own on hardware at home.",
 } as const;
 
 // ─── Homepage — Selected Work section ─────────────────────────────────────────
 export const SELECTED_WORK = {
-  heading: "Selected Work",
+  heading: "Selected work",
 } as const;
 
 // ─── Homepage — Photography teaser section ────────────────────────────────────
 export const PHOTO_TEASER = {
   eyebrow: "Photography",
-  heading: "Through the Lens",
+  heading: "Through the lens",
 } as const;
 
 // ─── Homepage — About strip ───────────────────────────────────────────────────
 export const ABOUT_STRIP = {
   /** Plain part of the heading */
-  headingPlain:    "Lorem ipsum dolor sit amet, consectetur",
-  /** Accented/italic part of the heading */
-  headingAccented: "adipiscing elit.",
-  body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+  headingPlain:    "LLM systems in production,",
+  /** Accented part of the heading */
+  headingAccented: "agents and a car at home.",
+  body: "At Cigna I built a graph-backed policy agent and the evaluation pipeline my team adopted. On my own time my agents get a shared mailbox, a private chat and guardrails, and my Audi gets CarPlay directions on its cluster and HUD.",
 } as const;
 
 // ─── Photo page ───────────────────────────────────────────────────────────────
 export const PHOTO_PAGE = {
-  blurb: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+  blurb: "Photo series from behind the camera. The full portfolio lives at anugraha.art.",
 } as const;
 
 // ─── Work page ────────────────────────────────────────────────────────────────
 export const WORK_PAGE = {
-  eyebrow:     "Engineering",
-  headingMain: "Selected",
-  headingAccent: "Work",
-  subheading:  "A collection of engineering projects — tools, systems, and interfaces built with care.",
+  eyebrow:       "Engineering",
+  headingMain:   "Selected",
+  headingAccent: "work",
+  subheading:    "Production LLM systems, agent infrastructure, a car project and a couple of papers. Each one: the problem, what I built, the key decisions, and where it stands.",
 } as const;
 
 // ─── About page ───────────────────────────────────────────────────────────────
 export const ABOUT = {
   photoCaption: `${PERSON.location} · 2024`,
   bio: [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-    "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
-    "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+    "I'm a software engineer who builds LLM systems for production, and runs my own on hardware at home.",
+    "At Cigna I built a Neo4j graph policy agent that answers with 90%+ accuracy in under 5 seconds, where the vendor tool managed about 75% in about a minute. Alongside it: an LLM-judge benchmark, an evaluation pipeline the team adopted, and a batch transcription API.",
+    "On my own time I build for my agents and my car. Claude Code, Hermes and local agents share a mailbox over MCP and a private Matrix chat, with hooks that keep them in bounds. My Audi A7 shows CarPlay directions on its factory cluster and HUD.",
+    "At RPI I led Android development for Shuttle Tracker and served as an RCOS coordinator. I also take photographs; those live at anugraha.art.",
   ],
   currently: [
-    "Engineering at [Company] · Full-time",
-    "Lorem ipsum dolor sit amet",
-    "Consectetur adipiscing elit",
+    "Car-testing the CarPlay map on my A7's cluster",
+    "Running agents that talk over a shared mailbox and Matrix",
+    "A private assistant with shared graph memory in my home lab",
   ],
   tools: [
-    "TypeScript", "React", "Next.js", "Node.js",
+    "Python", "TypeScript", "Go", "Java", "C",
+    "MCP", "Claude Code", "Neo4j", "QNX", "Android",
+    "React", "Next.js", "Node.js", "D3.js", "PsychoPy",
     "PostgreSQL", "Redis", "WebGL", "Figma",
     "Sony α7CR", "Lightroom", "Capture One",
   ],
@@ -111,19 +114,12 @@ export const ABOUT = {
 
 // ─── Contact page ─────────────────────────────────────────────────────────────
 export const CONTACT = {
-  email:      "hello@yourdomain.com",
-  subheading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+  subheading: "Questions about a project, or something you'd like to build together? LinkedIn is the quickest way to reach me.",
   channels: [
     {
-      label:       "Email",
-      value:       "hello@yourdomain.com",
-      href:        "mailto:hello@yourdomain.com",
-      description: "Best for project inquiries or general conversation.",
-    },
-    {
       label:       "LinkedIn",
-      value:       "linkedin.com/in/anugrahaawasthi",
-      href:        "https://linkedin.com/in/anugrahaawasthi",
+      value:       "linkedin.com/in/anugraha-awasthi",
+      href:        LINKEDIN_URL,
       description: "Professional background and experience.",
     },
     {

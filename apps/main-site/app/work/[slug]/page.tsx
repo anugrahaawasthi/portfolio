@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
-import { projects } from "@/data/projects";
+import { GROUPS, projects } from "@/data/projects";
 import { PageWrapper } from "@/components/PageWrapper";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Rich, plain } from "@/components/Rich";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,8 +20,44 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return {
     title: project.title,
-    description: project.description,
+    description: plain(project.summary),
   };
+}
+
+function Section({
+  n,
+  title,
+  children,
+}: {
+  n: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="border-t border-border pt-5">
+      <h2 className="label">
+        <b>{n}</b> · {title}
+      </h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span className="acc mt-[0.05em] shrink-0" aria-hidden>
+            ›
+          </span>
+          <span>
+            <Rich text={item} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
@@ -30,205 +66,117 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   if (!project) notFound();
 
-  const others = projects.filter((p) => p.slug !== slug).slice(0, 2);
+  const group = GROUPS.find((g) => g.id === project.group);
+  const others = projects
+    .filter((p) => p.slug !== slug)
+    .sort((a, b) => Number(b.group === project.group) - Number(a.group === project.group))
+    .slice(0, 2);
+
+  const sections: { title: string; body: React.ReactNode }[] = [
+    { title: "Problem", body: <p><Rich text={project.problem} /></p> },
+    { title: "What I built", body: <Bullets items={project.built} /> },
+  ];
+  if (project.decisions.length > 0) {
+    sections.push({ title: "Key decisions", body: <Bullets items={project.decisions} /> });
+  }
+  sections.push({ title: "Status", body: <p><Rich text={project.statusNote} /></p> });
 
   return (
     <PageWrapper>
       {/* Back link */}
-      <div className="container-pad pt-14 pb-0">
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors duration-200 group"
-        >
-          <ArrowLeft
-            size={14}
-            className="transition-transform duration-200 group-hover:-translate-x-1"
-          />
-          All projects
+      <div className="container-pad pt-12">
+        <Link href="/work" className="link label normal-case tracking-[0.04em]">
+          ← all projects
         </Link>
       </div>
 
-      {/* Hero */}
-      <section className="container-pad pt-10 pb-16">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3 font-medium">
-              {project.category} · {project.year}
-            </p>
-            <h1 className="font-serif font-black text-5xl md:text-7xl leading-[0.9] tracking-tight">
-              {project.title}
-            </h1>
-          </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-4 shrink-0">
-            {project.links.live && (
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 text-sm font-medium border border-foreground/20 hover:border-foreground px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-foreground hover:text-background"
-              >
-                Live site
-                <ExternalLink size={13} />
-              </a>
-            )}
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors duration-200"
-              >
-                <Github size={15} />
-                Source
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Cover image */}
-        <div className="relative w-full aspect-[16/9] overflow-hidden bg-surface rounded-sm">
-          <Image
-            src={project.coverImage}
-            alt={project.title}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 1120px"
-            className="object-cover"
-          />
-        </div>
+      {/* Header */}
+      <section className="container-pad pt-8 pb-12">
+        <p className="label flex flex-wrap gap-x-3 gap-y-1 normal-case tracking-[0.04em]">
+          <i>{project.status}</i>
+          <span>
+            <Rich text={project.context} />
+          </span>
+          {group && <span>{group.label}</span>}
+        </p>
+        <h1 className="mt-4 max-w-4xl leading-[1.02]" style={{ fontSize: "clamp(36px, 6vw, 72px)" }}>
+          {project.title}
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg text-muted">
+          <Rich text={project.summary} />
+        </p>
       </section>
 
       {/* Content */}
-      <section className="container-pad pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-16">
-          {/* Description */}
-          <div>
-            <p className="text-lg text-muted leading-relaxed mb-8">
-              {project.description}
-            </p>
-            {project.longDescription && (
-              <div className="prose prose-neutral max-w-none">
-                {project.longDescription.split("\n\n").map((para, i) => (
-                  <p key={i} className="text-base text-muted leading-relaxed mb-5">
-                    {para}
-                  </p>
-                ))}
-              </div>
-            )}
+      <section className="container-pad pb-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[2fr_1fr] md:gap-16">
+          <div className="space-y-10">
+            {sections.map((s, i) => (
+              <Section key={s.title} n={String(i + 1).padStart(2, "0")} title={s.title}>
+                {s.body}
+              </Section>
+            ))}
           </div>
 
           {/* Sidebar */}
-          <aside className="space-y-8">
+          <aside className="space-y-8 md:pt-5">
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted mb-3">Year</p>
-              <p className="text-sm font-medium">{project.year}</p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted mb-3">Category</p>
-              <p className="text-sm font-medium">{project.category}</p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted mb-3">Stack</p>
-              <div className="flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
+              <p className="label">Stack</p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {project.stack.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] uppercase tracking-wider text-muted border border-border px-2 py-0.5 rounded-full"
+                    className="rounded-full border border-border px-2.5 py-0.5 text-[12px] text-muted"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
-            {(project.links.live || project.links.github) && (
-              <div>
-                <p className="text-[10px] uppercase tracking-wider text-muted mb-3">Links</p>
-                <div className="flex flex-col gap-2">
-                  {project.links.live && (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-muted hover:text-foreground transition-colors duration-200 flex items-center gap-1.5"
-                    >
-                      Live site ↗
-                    </a>
-                  )}
-                  {project.links.github && (
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-muted hover:text-foreground transition-colors duration-200 flex items-center gap-1.5"
-                    >
-                      GitHub ↗
-                    </a>
-                  )}
-                </div>
+
+            <div>
+              <p className="label">Code</p>
+              <div className="mt-3 flex flex-col items-start gap-3">
+                {project.links.github && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-acc"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+                {project.links.live && (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                  >
+                    Live ↗
+                  </a>
+                )}
+                {!project.links.github && !project.links.live && (
+                  <p className="text-sm text-muted">{project.linkNote ?? "No public link"}</p>
+                )}
               </div>
-            )}
+            </div>
           </aside>
         </div>
-
-        {/* Additional images */}
-        {project.images && project.images.length > 1 && (
-          <div className="mt-16 space-y-4">
-            <p className="text-[10px] uppercase tracking-wider text-muted mb-6">Gallery</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.images.slice(1).map((img, i) => (
-                <div
-                  key={i}
-                  className="relative aspect-[4/3] overflow-hidden bg-surface rounded-sm"
-                >
-                  <Image
-                    src={img}
-                    alt={`${project.title} — screenshot ${i + 2}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
-      {/* ─── More projects ──────────────────────────────────────── */}
+      {/* More projects */}
       {others.length > 0 && (
-        <>
-          <div className="container-pad">
-            <hr className="divider" />
+        <section className="container-pad pb-12">
+          <h2 className="text-[28px]">More work</h2>
+          <div className="card-grid mt-6">
+            {others.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
           </div>
-          <section className="container-pad py-20">
-            <h2 className="font-serif font-bold text-2xl mb-10">More Projects</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {others.map((p, i) => (
-                <Link key={p.slug} href={`/work/${p.slug}`} className="group block">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-surface rounded-sm">
-                    <Image
-                      src={p.coverImage}
-                      alt={p.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-baseline justify-between">
-                    <h3 className="font-serif font-bold text-xl group-hover:text-accent transition-colors duration-200">
-                      {p.title}
-                    </h3>
-                    <span className="text-xs text-muted">{p.year}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        </>
+        </section>
       )}
     </PageWrapper>
   );
 }
-

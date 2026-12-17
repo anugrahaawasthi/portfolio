@@ -35,9 +35,11 @@ export const NAV_LINKS = [
 ] as const;
 
 // ─── Social links ─────────────────────────────────────────────────────────────
+export const LINKEDIN_URL = "https://www.linkedin.com/in/yourusername/";
+
 export const SOCIALS = [
   { label: "GitHub",       href: "https://github.com/yourusername"           },
-  { label: "LinkedIn",     href: "https://linkedin.com/in/yourusername"      },
+  { label: "LinkedIn",     href: LINKEDIN_URL                                },
   { label: "yourdomain.art", href: SITE.artSiteUrl                           },
   { label: "Email",        href: "mailto:hello@yourdomain.com"               },
 ] as const;
@@ -49,13 +51,13 @@ export const MOBILE_MENU_SOCIALS = SOCIALS.filter((s) =>
 
 // ─── Hero copy ────────────────────────────────────────────────────────────────
 export const HERO = {
-  eyebrow:   `${PERSON.role} · Visual Storyteller · ${PERSON.location}`,
+  /** Highlighted at the start of the tag line */
+  role:      PERSON.role,
+  /** The rest of the tag line, after the role */
+  tagRest:   ["Visual Storyteller", PERSON.location],
   firstName: PERSON.firstName,
   lastName:  PERSON.lastName,
-  tagline:   [
-    "Your first tagline sentence — what you do or care about.",
-    "Your second sentence — a bit of personality or focus area.",
-  ],
+  lede:      "One sentence: what you build, or what you care about.",
 } as const;
 
 // ─── Homepage — Selected Work section ─────────────────────────────────────────
@@ -124,7 +126,7 @@ export const CONTACT = {
     {
       label:       "LinkedIn",
       value:       "linkedin.com/in/yourusername",
-      href:        "https://linkedin.com/in/yourusername",
+      href:        LINKEDIN_URL,
       description: "Professional background and experience.",
     },
     {
