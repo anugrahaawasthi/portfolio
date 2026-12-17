@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSession, signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { SITE, NAV_LINKS, PERSON } from "@/config/site";
 import { ease, dur } from "@/lib/motion";
@@ -14,6 +15,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { data: session } = useSession();
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 30);
@@ -24,8 +26,11 @@ export function SiteHeader() {
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!menuOpen) return;
+    const el = document.documentElement;
+    const prev = el.style.overflow;
+    el.style.overflow = "hidden";
+    return () => { el.style.overflow = prev; };
   }, [menuOpen]);
 
   return (
@@ -90,6 +95,31 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+
+            {/* Upload link — only shown when authenticated */}
+            {session && (
+              <Link
+                href="/admin"
+                className={cn(
+                  "text-xs font-mono px-3 py-1.5 border transition-all duration-200",
+                  pathname === "/admin"
+                    ? "text-accent border-accent/40"
+                    : "text-muted hover:text-accent border-white/10 hover:border-accent/30"
+                )}
+              >
+                Upload
+              </Link>
+            )}
+
+            {/* Logout — only shown when authenticated */}
+            {session && (
+              <button
+                onClick={() => signOut()}
+                className="text-xs font-mono text-muted/50 hover:text-red-400/70 transition-colors duration-200"
+              >
+                Sign out
+              </button>
+            )}
 
             {/* Engineering link */}
             <a
@@ -168,6 +198,26 @@ export function SiteHeader() {
                     </Link>
                   </motion.div>
                 ))}
+                {session && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: navLinks.length * 0.06 + 0.08, duration: dur.slow, ease: ease.out }}
+                  >
+                    <Link
+                      href="/admin"
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex items-center gap-4 py-2"
+                    >
+                      <span className="text-[10px] font-mono text-accent/60 w-4">
+                        {String(navLinks.length + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display font-bold text-4xl text-foreground group-hover:text-accent transition-colors duration-200">
+                        Upload
+                      </span>
+                    </Link>
+                  </motion.div>
+                )}
               </nav>
 
               <motion.div
@@ -184,6 +234,14 @@ export function SiteHeader() {
                 >
                   Engineering Portfolio ↗
                 </a>
+                {session && (
+                  <button
+                    onClick={() => signOut()}
+                    className="text-xs font-mono text-muted/50 hover:text-red-400/70 transition-colors duration-200"
+                  >
+                    Sign out
+                  </button>
+                )}
               </motion.div>
             </div>
           </motion.div>

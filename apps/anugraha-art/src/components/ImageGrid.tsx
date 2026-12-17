@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import { motion } from "framer-motion";
@@ -9,13 +10,30 @@ import { Lightbox, type LightboxImage } from "./Lightbox";
 import { cn } from "@/lib/utils";
 
 interface ImageGridProps {
-  images: LightboxImage[];
+  images:       LightboxImage[];
   /** Hero: first image shown full-bleed; rest in a grid */
-  showHero?: boolean;
+  showHero?:    boolean;
+  isProtected?: boolean;
 }
 
-export function ImageGrid({ images, showHero = true }: ImageGridProps) {
+export function ImageGrid({ images, showHero = true, isProtected = false }: ImageGridProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  // Scroll lock — owned here (where open/close state lives) so it fires on
+  // state change, not on Lightbox mount/unmount + AnimatePresence exit timing.
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
+  }, [lightboxIdx === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (images.length === 0) return null;
 
@@ -75,8 +93,8 @@ export function ImageGrid({ images, showHero = true }: ImageGridProps) {
                   <Image
                     src={img.src}
                     alt={img.alt ?? img.caption ?? ""}
-                    width={800}
-                    height={600}
+                    width={img.width ?? 800}
+                    height={img.height ?? 600}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={cn(
                       "w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]",
@@ -102,16 +120,22 @@ export function ImageGrid({ images, showHero = true }: ImageGridProps) {
         </div>
       )}
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxIdx !== null && (
-          <Lightbox
-            images={images}
-            initialIndex={lightboxIdx}
-            onClose={() => setLightboxIdx(null)}
-          />
-        )}
-      </AnimatePresence>
+      {/* Lightbox — portalled into document.body so Framer Motion transforms on
+          ancestor elements (FadeIn, etc.) don't create a new containing block
+          that breaks position:fixed children. */}
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {lightboxIdx !== null && (
+            <Lightbox
+              images={images}
+              initialIndex={lightboxIdx}
+              onClose={() => setLightboxIdx(null)}
+              isProtected={isProtected}
+            />
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </div>
   );
 }

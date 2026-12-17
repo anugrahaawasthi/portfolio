@@ -3,11 +3,11 @@ import { photos } from "@/data/photos";
 import { PhotoCard } from "@/components/PhotoCard";
 import { PageWrapper } from "@/components/PageWrapper";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
+import { PERSON, SITE, PHOTO_PAGE } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Photo",
-  description:
-    "Photography projects by Anugraha Awasthi — landscapes, portraits, and documentary work.",
+  description: `Photography projects by ${PERSON.name}.`,
 };
 
 export default function PhotoPage() {
@@ -32,16 +32,16 @@ export default function PhotoPage() {
         </FadeIn>
         <FadeIn delay={0.22} distance={16}>
           <p className="mt-6 text-base text-muted max-w-md leading-relaxed">
-            Visual stories from landscapes, streets, and quiet moments. Shot on the Nikon Z6&nbsp;II.
+            {PHOTO_PAGE.blurb}
           </p>
           <p className="mt-3 text-sm">
             <a
-              href="https://anugraha.art"
+              href={SITE.artSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-foreground transition-colors duration-200 underline underline-offset-4"
             >
-              Also see anugraha.art ↗
+              Also see {SITE.artSiteUrl.replace("https://", "")} ↗
             </a>
           </p>
         </FadeIn>

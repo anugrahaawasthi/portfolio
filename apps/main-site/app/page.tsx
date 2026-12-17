@@ -6,6 +6,7 @@ import { photos } from "@/data/photos";
 import { ProjectCard } from "@/components/ProjectCard";
 import { PageWrapper } from "@/components/PageWrapper";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
+import { HERO, SELECTED_WORK, PHOTO_TEASER, ABOUT_STRIP, SITE } from "@/config/site";
 
 export default function HomePage() {
   const featured = projects.filter((p) => p.featured);
@@ -17,7 +18,7 @@ export default function HomePage() {
       <section className="container-pad min-h-[92vh] flex flex-col justify-end pb-24 pt-28">
         <FadeIn delay={0.05} from="none">
           <p className="text-xs uppercase tracking-[0.35em] text-muted mb-8 font-medium">
-            Software Engineer · Visual Storyteller · Philadelphia
+            {HERO.eyebrow}
           </p>
         </FadeIn>
 
@@ -26,9 +27,9 @@ export default function HomePage() {
             className="font-serif font-black leading-[0.88] tracking-tight text-foreground"
             style={{ fontSize: "clamp(4.5rem, 13vw, 10rem)" }}
           >
-            Anugraha
+            {HERO.firstName}
             <br />
-            <em className="not-italic font-medium text-accent">Awasthi</em>
+            <em className="not-italic font-medium text-accent">{HERO.lastName}</em>
           </h1>
         </FadeIn>
 
@@ -36,9 +37,9 @@ export default function HomePage() {
           <div className="max-w-sm">
             <div className="w-8 h-px bg-border mb-5" />
             <p className="text-base text-muted leading-relaxed">
-              Building systems at scale. Chasing light through a lens.
+              {HERO.tagline[0]}
               <br className="hidden sm:block" />
-              Engineering at the intersection of code and craft.
+              {HERO.tagline[1]}
             </p>
           </div>
 
@@ -72,7 +73,7 @@ export default function HomePage() {
       <section className="container-pad py-28">
         <FadeIn distance={16}>
           <div className="flex items-baseline justify-between mb-14">
-            <h2 className="font-serif font-bold text-3xl">Selected Work</h2>
+            <h2 className="font-serif font-bold text-3xl">{SELECTED_WORK.heading}</h2>
             <Link
               href="/work"
               className="text-sm text-muted hover:text-foreground transition-colors duration-200 flex items-center gap-1.5 group"
@@ -110,16 +111,16 @@ export default function HomePage() {
         <FadeIn distance={16}>
           <div className="flex items-baseline justify-between mb-14">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-muted mb-2">Photography</p>
-              <h2 className="font-serif font-bold text-3xl">Through the Lens</h2>
+              <p className="text-xs uppercase tracking-[0.25em] text-muted mb-2">{PHOTO_TEASER.eyebrow}</p>
+              <h2 className="font-serif font-bold text-3xl">{PHOTO_TEASER.heading}</h2>
             </div>
             <a
-              href="https://anugraha.art"
+              href={SITE.artSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted hover:text-foreground transition-colors duration-200 flex items-center gap-1.5"
             >
-              anugraha.art ↗
+              {SITE.artSiteUrl.replace("https://", "")} ↗
             </a>
           </div>
         </FadeIn>
@@ -174,11 +175,11 @@ export default function HomePage() {
             <div className="max-w-lg">
               <p className="text-xs uppercase tracking-[0.25em] text-muted mb-4">About</p>
               <h2 className="font-serif font-bold text-2xl md:text-3xl leading-tight">
-                I build tools that feel like they were{" "}
-                <em className="text-accent">made to be used.</em>
+                {ABOUT_STRIP.headingPlain}{" "}
+                <em className="text-accent">{ABOUT_STRIP.headingAccented}</em>
               </h2>
               <p className="text-sm text-muted mt-5 leading-relaxed">
-                Software Engineer with a background in systems, frontend, and design. When I&apos;m not shipping code, I&apos;m out with a camera — I believe the same care that goes into a well-crafted interface goes into a well-composed frame.
+                {ABOUT_STRIP.body}
               </p>
             </div>
             <Link

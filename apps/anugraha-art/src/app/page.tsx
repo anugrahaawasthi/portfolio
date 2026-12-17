@@ -304,14 +304,16 @@ export default function HomePage() {
               </div>
 
               {/* Line 2 — shimmer, letter-by-letter */}
+              {/* Note: filter: blur() cannot be animated on elements using background-clip: text
+                  in Safari (text disappears entirely). Animate y + opacity only. */}
               <div className="overflow-hidden pb-1">
                 <span className="block text-shimmer">
                   {HERO.titleLine2.split("").map((char, i) => (
                     <motion.span
                       key={i}
                       className="inline-block"
-                      initial={{ y: "105%", opacity: 0, filter: "blur(20px)" }}
-                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                      initial={{ y: "105%", opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.42 + i * 0.055, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                     >
                       {char}

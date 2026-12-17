@@ -27,6 +27,18 @@ const nextConfig: NextConfig = {
   },
   turbopack: {
     root: path.resolve(__dirname),
+    resolveAlias: {
+      // exifr tries to load Node built-ins for performance; stub them out in
+      // the browser bundle so the pure-JS fallback is used instead.
+      fs:   { browser: "./src/lib/empty.ts" },
+      zlib: { browser: "./src/lib/empty.ts" },
+    },
+  },
+  webpack(config, { isServer }) {
+    if (!isServer) {
+      config.resolve.fallback = { ...config.resolve.fallback, fs: false, zlib: false };
+    }
+    return config;
   },
 };
 

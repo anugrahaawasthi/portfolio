@@ -1,29 +1,26 @@
 import Link from "next/link";
+import { PERSON, SOCIALS, FOOTER } from "@/config/site";
 
-const socials = [
-  { label: "GitHub", href: "https://github.com/anugraha" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/anugraha" },
-  { label: "Instagram", href: "https://instagram.com/anugraha" },
-  { label: "anugraha.art", href: "https://anugraha.art" },
-];
+const footerSocials = SOCIALS.filter((s) => s.label !== "Email");
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const tagline = FOOTER.tagline.replace("{year}", String(year));
 
   return (
     <footer className="border-t border-border mt-32">
       <div className="container-pad py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <Link href="/" className="text-xs tracking-[0.2em] uppercase text-muted hover:text-foreground transition-colors duration-200">
-            Anugraha Awasthi
+            {PERSON.name}
           </Link>
           <p className="text-xs text-muted mt-1">
-            © {year} · Built with Next.js
+            {tagline}
           </p>
         </div>
 
         <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Social links">
-          {socials.map((s) => (
+          {footerSocials.map((s) => (
             <a
               key={s.label}
               href={s.href}
@@ -39,4 +36,3 @@ export function Footer() {
     </footer>
   );
 }
-

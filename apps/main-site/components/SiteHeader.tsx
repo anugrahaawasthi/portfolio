@@ -5,13 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/work", label: "Work" },
-  { href: "/photo", label: "Photo" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+import { PERSON, NAV_LINKS, MOBILE_MENU_SOCIALS } from "@/config/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,16 +44,16 @@ export function SiteHeader() {
           <Link
             href="/"
             className="group flex items-center gap-2 select-none"
-            aria-label="Anugraha Awasthi — Home"
+            aria-label={`${PERSON.name} — Home`}
           >
             <span className="text-xs font-medium tracking-[0.25em] uppercase text-foreground transition-opacity duration-200 group-hover:opacity-60">
-              AA
+              {PERSON.initials}
             </span>
           </Link>
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            {navLinks.map((link) => {
+            {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname?.startsWith(link.href + "/");
               return (
                 <Link
@@ -126,7 +120,7 @@ export function SiteHeader() {
             className="fixed inset-0 z-40 bg-background flex flex-col items-start justify-end pb-16 pl-8"
           >
             <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
-              {navLinks.map((link, i) => (
+              {NAV_LINKS.map((link, i) => (
                 <motion.div
                   key={link.href}
                   initial={{ opacity: 0, x: -20 }}
@@ -149,11 +143,7 @@ export function SiteHeader() {
               transition={{ delay: 0.4, duration: 0.3 }}
               className="mt-10 flex gap-6"
             >
-              {[
-                { label: "GitHub", href: "https://github.com/anugraha" },
-                { label: "Instagram", href: "https://instagram.com/anugraha" },
-                { label: "anugraha.art", href: "https://anugraha.art" },
-              ].map((s) => (
+              {MOBILE_MENU_SOCIALS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -171,4 +161,3 @@ export function SiteHeader() {
     </>
   );
 }
-

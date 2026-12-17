@@ -10,15 +10,28 @@
 //   Upload one image to "/_about/" — it is exported as `aboutPhoto`.
 //
 // Context fields reference (set via Cloudinary dashboard → Edit → Context):
-//   Cover image : title | year | location | description | gear | tags (pipe-separated) | featured (true/false) | hero (true/false) | caption
-//   All images  : caption
+//   Cover image : title | year | location | description | gear | tags (pipe-separated) | featured (true/false) | hero (true/false) | protected (true/false) | caption
+//   All images  : caption | exif_camera | exif_lens | exif_focal_length | exif_aperture | exif_shutter | exif_iso | exif_datetime
 
 import type { Tag } from "./tags";
 
+export interface ExifData {
+  camera?:      string;
+  lens?:        string;
+  focalLength?: string;
+  aperture?:    string;
+  shutter?:     string;
+  iso?:         string;
+  datetime?:    string;
+}
+
 export interface ProjectImage {
-  src: string;
+  src:      string;
   caption?: string;
-  alt?: string;
+  alt?:     string;
+  width?:   number;
+  height?:  number;
+  exif?:    ExifData;
 }
 
 export interface Project {
@@ -34,6 +47,8 @@ export interface Project {
   featured: boolean;
   /** When true, this series' cover is used as the landing page hero background. */
   hero: boolean;
+  /** When true, images were resized client-side before upload — master files never reached Cloudinary. */
+  protected: boolean;
 }
 
 export const projects: Project[] = [
@@ -50,17 +65,24 @@ export const projects: Project[] = [
     "coverImage": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
     "images": [
       {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg"
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771813879/DSC02361_uz4o5o.jpg",
+        "width": 6000,
+        "height": 3376
       },
       {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820638/DSC02355_wvpxiv.jpg"
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820638/DSC02355_wvpxiv.jpg",
+        "width": 6000,
+        "height": 3376
       },
       {
-        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820637/DSC02372_dp1cxc.jpg"
+        "src": "https://res.cloudinary.com/anugrahaportfolio/image/upload/v1771820637/DSC02372_dp1cxc.jpg",
+        "width": 6000,
+        "height": 3376
       }
     ],
     "featured": true,
-    "hero": true
+    "hero": true,
+    "protected": false
   }
 ] as Project[];
 

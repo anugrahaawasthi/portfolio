@@ -28,6 +28,7 @@
  *  tags         → "Night|Street"   (pipe-separated, must match src/data/tags.ts)
  *  featured     → "true"           (shows on homepage grid)
  *  hero         → "true"           (one series only — used as landing page background)
+ *  protected    → "true"           (uploaded at reduced resolution; enables watermarked download in lightbox)
  *  caption      → "Caption for this specific image"
  *
  *  METADATA — set on ALL other images (also via Context):
@@ -46,8 +47,9 @@ import * as fs from "fs";
 import * as path from "path";
 import { v2 as cloudinary } from "cloudinary";
 
-// Load .env when running locally; silently skips if the file is absent
-// (e.g. in CI where env vars are injected directly by the runner).
+// Load .env.local first (local dev), then .env as fallback (CI/Vercel injects
+// vars directly so both files will simply be absent there).
+dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 // ─── Config ──────────────────────────────────────────────────────────────────
@@ -77,14 +79,29 @@ cloudinary.config({ cloud_name: CLOUD_NAME, api_key: API_KEY, api_secret: API_SE
 interface CloudinaryResource {
   public_id:   string;
   secure_url:  string;
+  width?:      number;
+  height?:     number;
   tags?:       string[];
   context?:    { custom?: Record<string, string> };
   created_at?: string;
 }
 
+interface ExifData {
+  camera?:      string;
+  lens?:        string;
+  focalLength?: string;
+  aperture?:    string;
+  shutter?:     string;
+  iso?:         string;
+  datetime?:    string;
+}
+
 interface ProjectImage {
   src:      string;
   caption?: string;
+  width?:   number;
+  height?:  number;
+  exif?:    ExifData;
 }
 
 interface Project {
@@ -99,6 +116,7 @@ interface Project {
   images:      ProjectImage[];
   featured:    boolean;
   hero:        boolean;
+  protected:   boolean;
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -188,29 +206,53 @@ async function sync() {
       .filter((r) => r.public_id !== cover.public_id)
       .sort((a, b) => a.public_id.localeCompare(b.public_id));
 
+    /** Extract EXIF context fields from a Cloudinary image context object. */
+    function extractExif(c: Record<string, string>): ExifData | undefined {
+      const exif: ExifData = {
+        ...(c.exif_camera       ? { camera:      c.exif_camera       } : {}),
+        ...(c.exif_lens         ? { lens:         c.exif_lens         } : {}),
+        ...(c.exif_focal_length ? { focalLength:  c.exif_focal_length } : {}),
+        ...(c.exif_aperture     ? { aperture:     c.exif_aperture     } : {}),
+        ...(c.exif_shutter      ? { shutter:      c.exif_shutter      } : {}),
+        ...(c.exif_iso          ? { iso:          c.exif_iso          } : {}),
+        ...(c.exif_datetime     ? { datetime:     c.exif_datetime     } : {}),
+      };
+      return Object.keys(exif).length > 0 ? exif : undefined;
+    }
+
     // Build the project object from Cloudinary context metadata
     const project: Project = {
       slug:        slugify(folder.name),
       title:       ctx.title       ?? folderNameToTitle(folder.name),
       ...(ctx.year     ? { year:     ctx.year }     : {}),
       ...(ctx.location ? { location: ctx.location } : {}),
-      tags:        ctx.tags        ? ctx.tags.split("|").map((t) => t.trim()) : [],
+      tags:        ctx.tags        ? ctx.tags.split(/[|,]/).map((t) => t.trim()).filter(Boolean) : [],
       description: ctx.description ?? "",
       ...(ctx.gear ? { gear: ctx.gear } : {}),
       coverImage: cover.secure_url,
       images: [
         // Cover is always first in the lightbox
-        { src: cover.secure_url, ...(ctx.caption ? { caption: ctx.caption } : {}) },
+        {
+          src: cover.secure_url,
+          ...(cover.width  ? { width:  cover.width  } : {}),
+          ...(cover.height ? { height: cover.height } : {}),
+          ...(ctx.caption  ? { caption: ctx.caption } : {}),
+          ...(extractExif(ctx) ? { exif: extractExif(ctx) } : {}),
+        },
         ...others.map((r) => {
           const imgCtx = r.context?.custom ?? {};
           return {
-            src:     r.secure_url,
+            src:    r.secure_url,
+            ...(r.width        ? { width:   r.width        } : {}),
+            ...(r.height       ? { height:  r.height       } : {}),
             ...(imgCtx.caption ? { caption: imgCtx.caption } : {}),
+            ...(extractExif(imgCtx) ? { exif: extractExif(imgCtx) } : {}),
           };
         }),
       ],
-      featured: ctx.featured === "true",
-      hero:     ctx.hero     === "true",
+      featured:  ctx.featured  === "true",
+      hero:      ctx.hero      === "true",
+      protected: ctx.protected === "true",
     };
 
     projects.push(project);
@@ -264,15 +306,28 @@ function generateTypeScript(projects: Project[], aboutPhoto: string | null): str
 //   Upload one image to "${ABOUT_FOLDER}/" — it is exported as \`aboutPhoto\`.
 //
 // Context fields reference (set via Cloudinary dashboard → Edit → Context):
-//   Cover image : title | year | location | description | gear | tags (pipe-separated) | featured (true/false) | hero (true/false) | caption
-//   All images  : caption
+//   Cover image : title | year | location | description | gear | tags (pipe-separated) | featured (true/false) | hero (true/false) | protected (true/false) | caption
+//   All images  : caption | exif_camera | exif_lens | exif_focal_length | exif_aperture | exif_shutter | exif_iso | exif_datetime
 
 import type { Tag } from "./tags";
 
+export interface ExifData {
+  camera?:      string;
+  lens?:        string;
+  focalLength?: string;
+  aperture?:    string;
+  shutter?:     string;
+  iso?:         string;
+  datetime?:    string;
+}
+
 export interface ProjectImage {
-  src: string;
+  src:      string;
   caption?: string;
-  alt?: string;
+  alt?:     string;
+  width?:   number;
+  height?:  number;
+  exif?:    ExifData;
 }
 
 export interface Project {
@@ -288,6 +343,8 @@ export interface Project {
   featured: boolean;
   /** When true, this series' cover is used as the landing page hero background. */
   hero: boolean;
+  /** When true, images were resized client-side before upload — master files never reached Cloudinary. */
+  protected: boolean;
 }
 
 export const projects: Project[] = ${JSON.stringify(projects, null, 2)} as Project[];
