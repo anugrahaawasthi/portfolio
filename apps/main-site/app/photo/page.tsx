@@ -14,51 +14,37 @@ export default function PhotoPage() {
   return (
     <PageWrapper>
       {/* Page header */}
-      <section className="container-pad pt-20 pb-16">
+      <section className="container-pad pt-16 pb-12">
         <FadeIn delay={0.05} from="none">
-          <p className="text-xs uppercase tracking-[0.3em] text-muted mb-4 font-medium">
-            Photography
-          </p>
+          <p className="label">Photography</p>
         </FadeIn>
-        <FadeIn delay={0.12} distance={28}>
-          <h1
-            className="font-serif font-black leading-[0.88] tracking-tight"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 7rem)" }}
-          >
-            Through
-            <br />
-            <em className="not-italic font-medium text-accent">the Lens</em>
+        <FadeIn delay={0.12} distance={24}>
+          <h1 className="mt-4 leading-[0.95]" style={{ fontSize: "clamp(44px, 8vw, 96px)" }}>
+            Through <span className="acc">the lens</span>
           </h1>
         </FadeIn>
-        <FadeIn delay={0.22} distance={16}>
-          <p className="mt-6 text-base text-muted max-w-md leading-relaxed">
-            {PHOTO_PAGE.blurb}
-          </p>
-          <p className="mt-3 text-sm">
+        <FadeIn delay={0.2} distance={14}>
+          <p className="mt-6 max-w-md text-muted">{PHOTO_PAGE.blurb}</p>
+          <p className="mt-5">
             <a
               href={SITE.artSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted hover:text-foreground transition-colors duration-200 underline underline-offset-4"
+              className="btn btn-acc"
             >
-              Also see {SITE.artSiteUrl.replace("https://", "")} ↗
+              {SITE.artSiteUrl.replace("https://", "")} ↗
             </a>
           </p>
         </FadeIn>
       </section>
 
-      <div className="container-pad">
-        <hr className="divider" />
-      </div>
-
-      {/* Photo grid — alternating portrait / landscape for visual rhythm */}
-      <section className="container-pad py-24">
-        <FadeInStagger className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-16">
+      {/* Photo grid: alternating portrait / landscape for rhythm */}
+      <section className="container-pad pb-12">
+        <FadeInStagger className="grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-10 sm:grid-cols-2">
           {photos.map((photo, i) => (
             <FadeInItem key={photo.slug}>
               <PhotoCard
                 photo={photo}
-                index={i}
                 aspectRatio={i % 3 === 1 ? "landscape" : "portrait"}
               />
             </FadeInItem>

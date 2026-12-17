@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { projects } from "@/data/projects";
+import { GROUPS, projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { PageWrapper } from "@/components/PageWrapper";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/FadeIn";
@@ -7,50 +7,59 @@ import { PERSON, WORK_PAGE } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: `Engineering projects by ${PERSON.name} — design systems, web apps, and tools.`,
+  description: `Engineering work by ${PERSON.name}: production LLM systems, agent infrastructure, CarPlay on an Audi cluster, and research papers.`,
 };
 
 export default function WorkPage() {
   return (
     <PageWrapper>
       {/* Page header */}
-      <section className="container-pad pt-20 pb-16">
+      <section className="container-pad pt-16 pb-12">
         <FadeIn delay={0.05} from="none">
-          <p className="text-xs uppercase tracking-[0.3em] text-muted mb-4 font-medium">
-            {WORK_PAGE.eyebrow}
-          </p>
+          <p className="label">{WORK_PAGE.eyebrow}</p>
         </FadeIn>
-        <FadeIn delay={0.12} distance={28}>
+        <FadeIn delay={0.12} distance={24}>
           <h1
-            className="font-serif font-black leading-[0.88] tracking-tight"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 7rem)" }}
+            className="mt-4 leading-[0.95]"
+            style={{ fontSize: "clamp(44px, 8vw, 96px)" }}
           >
-            {WORK_PAGE.headingMain}
-            <br />
-            <em className="not-italic font-medium text-accent">{WORK_PAGE.headingAccent}</em>
+            {WORK_PAGE.headingMain}{" "}
+            <span className="acc">{WORK_PAGE.headingAccent}</span>
           </h1>
         </FadeIn>
-        <FadeIn delay={0.22} distance={16}>
-          <p className="mt-6 text-base text-muted max-w-md leading-relaxed">
-            {WORK_PAGE.subheading}
-          </p>
+        <FadeIn delay={0.2} distance={14}>
+          <p className="mt-6 max-w-xl text-muted">{WORK_PAGE.subheading}</p>
+          <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Sections">
+            {GROUPS.map((g) => (
+              <a key={g.id} href={`#${g.id}`} className="link label normal-case tracking-[0.04em]">
+                {g.label}
+              </a>
+            ))}
+          </nav>
         </FadeIn>
       </section>
 
-      <div className="container-pad">
-        <hr className="divider" />
-      </div>
-
-      {/* Projects grid */}
-      <section className="container-pad py-24">
-        <FadeInStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-          {projects.map((project) => (
-            <FadeInItem key={project.slug}>
-              <ProjectCard project={project} />
-            </FadeInItem>
-          ))}
-        </FadeInStagger>
-      </section>
+      {GROUPS.map((group) => {
+        const items = projects.filter((p) => p.group === group.id);
+        if (items.length === 0) return null;
+        return (
+          <section key={group.id} id={group.id} className="container-pad scroll-mt-24 pb-20">
+            <FadeIn distance={12}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h2 className="text-[28px]">{group.label}</h2>
+                <p className="label normal-case tracking-[0.04em]">{group.blurb}</p>
+              </div>
+            </FadeIn>
+            <FadeInStagger className="card-grid mt-6">
+              {items.map((project) => (
+                <FadeInItem key={project.slug} className="h-full">
+                  <ProjectCard project={project} />
+                </FadeInItem>
+              ))}
+            </FadeInStagger>
+          </section>
+        );
+      })}
     </PageWrapper>
   );
 }

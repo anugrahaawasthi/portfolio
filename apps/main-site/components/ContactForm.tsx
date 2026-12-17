@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CONTACT } from "@/config/site";
 
@@ -30,20 +29,20 @@ export function ContactForm() {
   };
 
   const inputClass = cn(
-    "w-full bg-transparent border-b border-border py-3 text-sm text-foreground placeholder:text-muted",
-    "focus:outline-none focus:border-foreground transition-colors duration-200"
+    "w-full bg-transparent border-b border-border py-3 text-foreground placeholder:text-muted/70",
+    "focus:outline-none focus:border-accent transition-colors duration-200"
   );
 
   if (status === "sent") {
     return (
       <div className="py-8">
-        <p className="font-serif font-bold text-2xl">Thanks for reaching out.</p>
-        <p className="text-sm text-muted mt-2">I&apos;ll get back to you soon.</p>
+        <p className="text-2xl font-bold">Thanks for reaching out.</p>
+        <p className="mt-2 text-muted">I&apos;ll get back to you soon.</p>
         <button
           onClick={() => { setStatus("idle"); setForm({ name: "", email: "", message: "" }); }}
-          className="mt-6 text-sm text-muted hover:text-foreground transition-colors duration-200"
+          className="link mt-6 text-sm"
         >
-          Send another →
+          send another →
         </button>
       </div>
     );
@@ -52,7 +51,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       <div>
-        <label htmlFor="name" className="text-[10px] uppercase tracking-wider text-muted block mb-2">
+        <label htmlFor="name" className="label mb-2 block">
           Name
         </label>
         <input
@@ -68,7 +67,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="text-[10px] uppercase tracking-wider text-muted block mb-2">
+        <label htmlFor="email" className="label mb-2 block">
           Email
         </label>
         <input
@@ -84,7 +83,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="text-[10px] uppercase tracking-wider text-muted block mb-2">
+        <label htmlFor="message" className="label mb-2 block">
           Message
         </label>
         <textarea
@@ -99,15 +98,9 @@ export function ContactForm() {
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="group flex items-center gap-2 text-sm font-medium border border-foreground/20 hover:border-foreground px-6 py-3 rounded-full transition-all duration-200 hover:bg-foreground hover:text-background disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {status === "sending" ? "Sending…" : "Send message"}
-        <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
+      <button type="submit" disabled={status === "sending"} className="btn btn-acc">
+        {status === "sending" ? "sending…" : "send message"} <span aria-hidden>→</span>
       </button>
     </form>
   );
 }
-

@@ -12,52 +12,50 @@ export default function ContactPage() {
   return (
     <PageWrapper>
       {/* Header */}
-      <section className="container-pad pt-20 pb-16">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted mb-4 font-medium">Contact</p>
-        <h1 className="font-serif font-black text-5xl md:text-7xl leading-[0.9] tracking-tight">
-          Let&apos;s
-          <br />
-          <span className="italic font-medium text-accent">talk</span>
+      <section className="container-pad pt-16 pb-12">
+        <p className="label">Contact</p>
+        <h1 className="mt-4 leading-[0.95]" style={{ fontSize: "clamp(40px, 7vw, 88px)" }}>
+          Let&apos;s <span className="acc">talk</span>
         </h1>
-        <p className="mt-6 text-base text-muted max-w-sm leading-relaxed">
-          {CONTACT.subheading}
-        </p>
+        <p className="mt-6 max-w-md text-muted">{CONTACT.subheading}</p>
       </section>
 
-      <div className="container-pad">
-        <hr className="divider" />
-      </div>
-
       {/* Content */}
-      <section className="container-pad py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+      <section className="container-pad pb-12">
+        <div className="grid grid-cols-1 gap-16 border-t border-border pt-10 md:grid-cols-2">
           {/* Contact form */}
           <div>
-            <p className="text-xs uppercase tracking-wider text-muted mb-8">Send a message</p>
+            <p className="label mb-8">Send a message</p>
             <ContactForm />
           </div>
 
           {/* Channels */}
           <div>
-            <p className="text-xs uppercase tracking-wider text-muted mb-8">Or reach me at</p>
-            <div className="space-y-6">
+            <p className="label mb-4">Or reach me at</p>
+            <div>
               {CONTACT.channels.map((c) => (
                 <a
                   key={c.label}
                   href={c.href}
                   target={c.href.startsWith("mailto") ? undefined : "_blank"}
                   rel={c.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                  className="group flex items-start gap-5 py-5 border-b border-border last:border-b-0 transition-colors duration-200"
+                  className="group flex items-start gap-5 border-b border-border py-5 last:border-b-0"
                 >
-                  <div className="shrink-0 w-1.5 h-1.5 rounded-full bg-muted group-hover:bg-accent mt-2 transition-colors duration-200" />
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted transition-colors duration-200 group-hover:bg-accent"
+                    aria-hidden
+                  />
                   <div>
-                    <p className="text-sm font-medium group-hover:text-accent transition-colors duration-200">
+                    <p className="font-medium transition-colors duration-200 group-hover:text-accent">
                       {c.label}
                     </p>
-                    <p className="text-xs text-muted mt-0.5">{c.value}</p>
-                    <p className="text-xs text-muted mt-1">{c.description}</p>
+                    <p className="mt-0.5 text-sm text-muted">{c.value}</p>
+                    <p className="mt-1 text-sm text-muted">{c.description}</p>
                   </div>
-                  <span className="ml-auto text-muted group-hover:text-foreground transition-colors duration-200 text-sm pt-0.5 opacity-0 group-hover:opacity-100">
+                  <span
+                    className="ml-auto pt-0.5 text-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    aria-hidden
+                  >
                     ↗
                   </span>
                 </a>
